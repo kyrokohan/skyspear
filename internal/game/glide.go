@@ -56,7 +56,7 @@ func (g *Game) takeOff() {
 		c := &g.fauna.all[i]
 		if breeds[c.kind].glides && c.tame && !c.young && !c.limping && !c.dead && c.aloft &&
 			math.Hypot(c.Pos.X-p.Pos.X, c.Pos.Z-p.Pos.Z) < glideReach {
-			c.carrying = true
+			c.carrying, g.diveHeld = true, true
 			g.hang()
 			g.tell("the galewing has you: A and D turn, W dives, C lets go")
 			return
@@ -65,8 +65,10 @@ func (g *Game) takeOff() {
 }
 
 // glide moves a player that a galewing carries for dt seconds: ahead the way it faces,
-// and down a block for every five, or two with W held. It cannot climb. On the ground or
-// in water the galewing lets it go, unhurt, and C lets go of it where it is.
+// and down a block for every five, or two with W held. A W held from before the glide
+// began, as the player walked off the height, does not dive until it is let go and
+// pressed again. It cannot climb. On the ground or in water the galewing lets it go,
+// unhurt, and C lets go of it where it is.
 func (g *Game) glide(m *beast, c controls, dt float64) {
 	p := &g.player
 	p.Turn((c.turn+c.strafe)*turnSpeed*dt, c.tilt*tiltSpeed*dt)
@@ -74,8 +76,11 @@ func (g *Game) glide(m *beast, c controls, dt float64) {
 		m.carrying, g.dropped = false, true // it falls from here, and is not taken again until it is down
 		return
 	}
+	if c.forward <= 0 {
+		g.diveHeld = false
+	}
 	sink := glideSink
-	if c.forward > 0 {
+	if c.forward > 0 && !g.diveHeld {
 		sink = diveSink
 	}
 	move := mesh.Camera{Yaw: p.Yaw}.Forward().Scale(glideSpeed * dt)
