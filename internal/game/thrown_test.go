@@ -394,3 +394,16 @@ func BenchmarkThrown(b *testing.B) {
 		b.Fatalf("%d of the 30 spears are left to draw", len(g.missiles))
 	}
 }
+
+func TestASlungPebbleTakesTwoPoints(t *testing.T) {
+	g := thrower(t, world.Sling, 0)
+	g.items[1] = world.Stack{Item: world.Pebble, Count: 5}
+	one := quarry(7)
+	one.young, one.Pos.X, one.Pos.Z = false, 0.5, 7.5
+	g.fauna.all = []beast{one}
+	hold(t, g, 1, 'r')
+	flies(t, g)
+	if lost := 100 - g.fauna.all[0].health; lost != 2 {
+		t.Errorf("a slung pebble took %v points, wanted 2", lost)
+	}
+}

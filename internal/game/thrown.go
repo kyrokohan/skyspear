@@ -19,6 +19,7 @@ import (
 // to be more rows of it.
 const (
 	thrownMore  = 2.0  // points a thrown spear takes from a beast over what a stab with it takes
+	slingMore   = 1.0  // and a slung pebble over what one in hand takes
 	slingWait   = 0.45 // seconds from one shot of a sling to the next
 	missileStep = 0.25 // the farthest a thing in flight goes before it is asked again what it met, in blocks
 	flightLife  = 12.0 // seconds a thing can fly before it is lost: it left the world that is loaded
@@ -48,7 +49,7 @@ type flight struct {
 
 var fliers = [...]flight{
 	spearThrown: {speed: 24, weight: 16, harm: thrownMore, scare: 4, size: 1.1, sticks: true},
-	pebbleSlung: {speed: 38, weight: 14, scare: 8, size: 0.14},
+	pebbleSlung: {speed: 38, weight: 14, harm: slingMore, scare: 8, size: 0.14},
 	rockFlung:   {weight: 16, harm: rockHarm, scare: 12, size: 1.3, burns: true},
 	starFallen:  {falls: true},
 }
