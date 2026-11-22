@@ -179,6 +179,7 @@ type Game struct {
 	hunger, mend      float64 // seconds since food last went down, and since the body last mended
 	peak              float64 // the highest the player has been since last on the ground
 	dropped           bool    // whether the player let go of a galewing, and is not yet down
+	diveHeld          bool    // whether W has been held since a galewing took the player, so it does not dive yet
 	urge              float64 // how far the beast the player rides has gone from its walk to its run, from 0 to 1
 	flash             float64 // seconds the view still shows red, for a hurt
 

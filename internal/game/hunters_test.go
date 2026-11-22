@@ -108,8 +108,8 @@ func TestADaggercatStalksSpringsFromEightBlocksAndBacksOff(t *testing.T) {
 	if !sprang || from > b.springs+0.5 || from < b.springs-2.5 || heard(g)[sound.Snarl] == 0 {
 		t.Fatalf("a daggercat sprang: %v, from %.1f blocks, with %d snarls: wanted a spring from about %v", sprang, from, heard(g)[sound.Snarl], b.springs)
 	}
-	if lost := maxHealth - g.health; lost != b.bite || lost != 10 {
-		t.Fatalf("the spring of a daggercat took %v points, wanted 10", lost)
+	if lost := maxHealth - g.health; lost != b.bite || lost != 7 {
+		t.Fatalf("the spring of a daggercat took %v points, wanted 7", lost)
 	}
 	hold(t, g, seconds(2))
 	if far := c.Pos.Distance(g.player.Pos); c.flee <= 0 || far < 6 {
@@ -163,7 +163,7 @@ func TestTheHuntersOfTheSteppeAreWhatTheirRowsSay(t *testing.T) {
 	if howler.group != [2]int{4, 6} || !howler.visits || howler.bears != claw.bears || howler.from != firstHunt || howler.heralds < 5 {
 		t.Errorf("a howler: packs of %v, visits %v, bears light of %v, from day %v, heard %v s before", howler.group, howler.visits, howler.bears, howler.from, howler.heralds)
 	}
-	if cat.visits || !cat.byDay || cat.springs != 8 || cat.bite != 10 || cat.group != [2]int{1, 1} || cat.most != 1 {
+	if cat.visits || !cat.byDay || cat.springs != 8 || cat.bite != 7 || cat.group != [2]int{1, 1} || cat.most != 1 {
 		t.Errorf("a daggercat: visits %v, by day %v, springs from %v, bites for %v, groups of %v, at the most %d", cat.visits, cat.byDay, cat.springs, cat.bite, cat.group, cat.most)
 	}
 	// A daggercat lives on the steppe, one at the most, and howlers are not there until

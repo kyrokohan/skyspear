@@ -156,3 +156,25 @@ func TestCLetsGoOfAGalewing(t *testing.T) {
 		t.Errorf("a player that let go of a galewing some twenty blocks up is at %v with %v health", g.player.Pos, g.health)
 	}
 }
+
+func TestWHeldFromTheLedgeDoesNotDiveUntilItIsPressedAgain(t *testing.T) {
+	g := ledge(t, 20, true, false)
+	for range seconds(3) {
+		if g.fauna.glider() != nil {
+			break
+		}
+		hold(t, g, 1, 'w')
+	}
+	if g.fauna.glider() == nil {
+		t.Fatal("a galewing of the player's did not take a player who walked off with W held")
+	}
+	y := g.player.Pos.Y
+	if hold(t, g, seconds(1), 'w'); y-g.player.Pos.Y > 2.5 {
+		t.Errorf("W held from the ledge dived: %.1f blocks down in a second", y-g.player.Pos.Y)
+	}
+	hold(t, g, 1)
+	y = g.player.Pos.Y
+	if hold(t, g, seconds(1), 'w'); y-g.player.Pos.Y < 4 {
+		t.Errorf("W pressed again in the glide lost %.1f blocks in a second, wanted a dive", y-g.player.Pos.Y)
+	}
+}
