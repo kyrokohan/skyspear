@@ -64,6 +64,17 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 - While the game runs, the terminal cannot select text with the mouse. `-mouse=false` gives the pointer back to it.
 - Letters work in either case, and Ctrl-C quits (and saves).
 
+## Your first night
+
+Make a new world in survival. The first night of a world is quiet, so use the first day and night to get ready for the second.
+
+1. **Wood and fiber.** Break a tree trunk with Q, by hand, for logs. Press I to make four sticks from a log. Break ferns or tussocks of dry grass for fiber: three make a cord.
+2. **Stone and flint.** Break stone for cobble, and a flint seam or gravel for flint. Four cobble make a knapping stone. Put it down, stand by it, and knap a hand axe, a flint knife or a flint pick.
+3. **A fire.** Eight cobble make a hearth. Put logs in it, make a fire drill (a stick, a log and a cord), and hold E on the hearth with the drill for six seconds. A log burns for 80 seconds, and a night is five minutes, so give it four.
+4. **Food.** Q on a bush gives berries. A full stomach lasts a day. A hearth cooks meat: 12 points of food against 5 raw.
+5. **The second night.** Quickclaws come, in packs of two or three. You cannot outrun one, but it stops about four blocks from a torch or a hearth that burns: stay in the light. Make a spear from three sticks. A torch is a stick and resin, which one pine or redwood log in five leaves. Light it at the fire and set it down, and it burns for ever.
+6. **Later.** A fur bed (3 hides and 6 moss) is where you wake, and at night it sleeps you to the morning. On the steppe the daggercat hunts by day. From the third morning the dread may come, and only three fires close together hold it. The comet arrives on the twelfth night.
+
 ## Survival and creative
 
 **New world** asks how the world is played, and the world keeps that.
