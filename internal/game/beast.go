@@ -414,12 +414,12 @@ var breeds = [render.Kinds]breed{
 	render.Daggercat: {
 		lore: []string{
 			"hunts alone by day; sees you from 26 blocks",
-			"springs from 8 blocks and hits for 10",
+			"springs from 8 blocks and hits for 7",
 			"two steps to a side and it misses",
 			"it keeps 12 blocks from you by a fire",
 		},
 		walk: 1.5, run: 5.6, gait: 3.4,
-		health: 30, bite: 10, meat: 3, hide: 2,
+		health: 30, bite: 7, meat: 3, hide: 2,
 		temper: hunter, group: [2]int{1, 1}, most: 1, sees: 26, hears: 12,
 		from: firstHunt, byDay: true, springs: 8,
 		stalks: 20, snaps: 4, feeds: feedTime,
