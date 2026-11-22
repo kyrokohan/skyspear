@@ -471,40 +471,59 @@ Skyspear uses glonk v0.12.0, and oto v3.5.1 for sound.
 
 ## Not in yet
 
-- Flowing water, and shadows cast to the side by the sun: its light falls straight down.
+Each line is an open issue, to be built later.
+
+- Water that flows.
+- Lava that flows.
+- Shadows that lean with the sun: its light falls straight down.
 - Soft shadows from leaves and glass: only blocks that let no light through cast them.
 - Torches on walls: a torch stands on the ground, as a plant does.
-- Anything a tame mossback does for you but follow: carrying comes later.
-- Ash that falls and lies on the ground.
-- A rock of an eruption comes down only where the world is loaded, about 100 blocks round you: what you were too far off to see left nothing.
-- A use for crystal, for tusks and for amber.
-- Snow that falls and lies as blocks, and ice on the sea in the winter.
-- Clothes other than the cloak, and a place to wear them.
-- Riding a mossback, a cloudgrazer or the dread, a saddle, packs on a mount, telling a beast to stay, and tame beasts that breed. A galewing that climbs with you, or takes you from flat ground.
-- A raft, and fish to eat.
-- A star falls only where the world is loaded, about 100 blocks round you: there are no craters where you were not.
-- Lava that flows.
+- Fire that spreads.
+- A torch that goes out in water.
+- Ash that falls and lies on the ground after an eruption.
+- Snow that falls and lies as blocks.
+- Ice on the sea in the Long Winter.
+- Eruption rocks where the world is not loaded: a rock comes down only within about 100 blocks of you, so what you were too far off to see left nothing.
+- Star craters where the world is not loaded: a star falls only within about 100 blocks of you, so there are no craters where you were not.
 - A beast that digs or climbs out of a pit. The dread in one is let go when its time is up, as anywhere.
-- A giant's tail has no reach past its length: a thornback or a boulderback can be speared from beyond it at no risk.
-- A thrown thing that hits you, or that a beast throws: only the player throws.
-- Fire that spreads, a torch that goes out in water, and beasts that fear a fire as such: quickclaws keep out of its light.
-- The I screen needs a terminal about 25 rows tall in creative, and 21 rows tall and 90 columns wide in survival; a hearth needs 25 rows, and a clay pot 29.
-- A clay pot or a hearth does not open in creative, where every block is at hand.
-- A view that follows the mouse without a button held.
+- A giant's tail that reaches past its length: a thornback or a boulderback can be speared from beyond it at no risk.
+- Beasts that throw, and thrown things that hit you: only the player throws.
+- Beasts that fear a fire as such: quickclaws keep out of its light, and that is all.
+- A shieldbrow's charge that shakes the ground.
+- A tame mossback that carries things: it only follows.
+- Riding a mossback, a cloudgrazer or the dread.
+- A saddle, and packs on a mount.
+- Telling a beast to stay.
+- Tame beasts that breed.
+- A galewing that climbs with you, or takes you from flat ground.
+- A galewing that flies to you when it takes you: it is put over you at once.
+- A rider's legs that show on a broad back.
+- A use for crystal, tusks and amber other than trade: camps want them, and nothing is made of them.
+- Clothes other than the cloak, and a place to wear them.
+- A raft, and fish to eat.
 - A view of your body from the front, and its own way of standing when it swims or flies.
-- Hiding from anything when you crouch: nothing looks for you yet.
+- A smaller body when you crouch: it is drawn lower, but takes as much room as when you stand.
+- A view that follows the mouse without a button held.
+- The I screen in a small terminal: it needs about 25 rows in creative, and 21 rows and 90 columns in survival; a hearth needs 25 rows, and a clay pot 29.
+- A clay pot or a hearth that opens in creative, where every block is at hand.
+- Renaming a world, or making a copy of one.
+- Sounds that echo in a cave or are muffled behind a wall.
+- A painting bigger than one face.
+- A way to wash or scrape a painting off, other than breaking its block.
+- Two colors in one painting, or paints mixed.
+- Paint on wood, hide or anything but rock.
 - A painting's card that grows with what you have done to the beast.
-- A painting bigger than one face, of two colors, or on anything but rock; and a way to wash one off other than breaking its block.
 - Beasts that hunt, hurt or kill people: beasts let people be, even the guards who fight them.
 - Camps that move, grow, fight each other or raid you.
 - A person who says more than one picture at a time.
 - People who sleep in beds or huts, have children, or build.
-- Paintings at the camps.
+- Hunting and fishing as jobs.
+- A flute you play yourself.
+- Paintings at the camps that teach you what they know.
 - Bushes that grow berries again: a bush you or a gatherer picks is gone.
 - People who find their way round what is in it: they steer as beasts do, and a guard who cannot reach a beast keeps trying.
-- A guard's spear that wears out, and a knapper who works obsidian or sky iron.
-- Sounds that echo in a cave or are muffled behind a wall.
-- Renaming a world, or making a copy of one.
+- A guard's spear that wears out.
+- A knapper who works obsidian or sky iron.
 
 ## License
 
