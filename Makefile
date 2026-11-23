@@ -1,4 +1,4 @@
-.PHONY: run check mancheck page assets bench
+.PHONY: run check mancheck page media assets bench
 
 # The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
 # With it the game's tests take minutes, and more on a CI runner: so a package gets 20
@@ -36,6 +36,12 @@ page:
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/
 	@size=$$(wc -c <dist/skyspear.wasm.gz | tr -d ' '); echo "skyspear.wasm.gz is $$size bytes"; \
 		test $$size -le 20000000 || { echo "over 20 MB gzipped"; exit 1; }
+
+# The recording the game's page on the site shows: a GIF of a few seconds and a still PNG,
+# made by playing the game with no terminal. The same bytes every run.
+MEDIA ?= dist/media
+media:
+	go run ./cmd/media -out $(MEDIA)
 
 # Makes the pictures and the sounds again. The output is the same bytes every run.
 assets:
