@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "seed": 1,
+  "pos": {"X": 34.5, "Y": 55, "Z": -117.5},
+  "yaw": 1.1708,
+  "pitch": 0.2,
+  "days": 8.5,
+  "mode": "survival",
+  "items": [{"item": 292, "count": 1}],
+  "health": 20,
+  "food": 20,
+  "air": 15,
+  "met": ["comet", "mossback", "bugler", "nipper", "quickclaw", "shieldbrow", "thornback",
+    "boulderback", "cloudgrazer", "dread", "snowtusk", "slowclaw", "howler", "daggercat",
+    "rattlewing", "logcrawler", "sunback", "sailjaw", "lakeneck", "leapfin", "deepmaw",
+    "galewing", "stiltwing"]
+}

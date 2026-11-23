@@ -464,6 +464,7 @@ A test fails if the pictures in the repo are not what the generator draws.
 make check    # formatting, vet, and tests with the race detector
 make bench    # the time to draw the blocks, the clouds, the beasts and a whole frame
 make page     # the game for a web page, into dist
+make media    # the recording for the game's page on the site, into dist/media
 ```
 
 The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
@@ -477,6 +478,7 @@ The race detector needs cgo. Where there is no C compiler, run `make check RACE=
 | `internal/assets` | the pictures and the sounds, read once at start-up, each block tile in five sizes |
 | `internal/tile` | the names of the tiles in the strip |
 | `cmd/genassets` | draws the pictures and makes the sounds |
+| `cmd/media` | plays a few seconds by a camp at dusk and saves them as the game's recording |
 
 Skyspear uses glonk v0.16.0, and oto v3.5.1 for sound.
 
