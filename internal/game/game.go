@@ -474,8 +474,11 @@ func (g *Game) show(s screen) {
 		g.menu.Items = []string{itemSurvival, itemCreative}
 	case paused:
 		g.menu.Items = []string{itemResume, itemSettings, itemSave}
-		if g.listing() {
+		switch {
+		case g.listing():
 			g.menu.Items[2] = itemLeave
+		case g.opts.SavePath == "":
+			g.menu.Items[2] = itemQuit // there is nowhere to save the world
 		}
 	case fainted:
 		g.menu.Items = []string{itemWake}
