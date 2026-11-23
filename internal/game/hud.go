@@ -332,6 +332,11 @@ func (g *Game) drawTitle(fb *engine.FrameBuffer, c *engine.Canvas) {
 		note := " the world saved by an older gocraft is kept, but this version cannot play it "
 		widget.Label{Text: note, Align: widget.Center, Style: hudFrame}.Draw(fb, 0, under+3, fb.Width())
 	}
+	if g.opts.SavePath == "" && !g.listing() && g.screen == onTitle {
+		// A web page has no folder to keep a world in.
+		note := " a world is not kept here: each visit begins a new one "
+		widget.Label{Text: note, Align: widget.Center, Style: hudFrame}.Draw(fb, 0, under+3, fb.Width())
+	}
 }
 
 // drawNote draws on row y what last went wrong, or what was done, if anything was.

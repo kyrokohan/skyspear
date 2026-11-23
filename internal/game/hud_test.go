@@ -131,9 +131,39 @@ func TestEscapePausesAndTheWorldStandsStill(t *testing.T) {
 		t.Errorf("screen %d, player moved %v: wanted a pause with nothing changed", g.screen, g.player != before)
 	}
 	text, _ := drawn(t, g)
-	for _, want := range []string{"paused", itemResume, itemSave, "W A S D", "break"} {
+	for _, want := range []string{"paused", itemResume, itemQuit, "W A S D", "break"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("the pause menu does not show %q:\n%s", want, text)
+		}
+	}
+}
+
+// A world with no folder, as in a web page, is not kept: the pause menu does not offer to
+// save it, and the title says so before it is played.
+func TestAWorldWithNoFolderSaysItIsNotKept(t *testing.T) {
+	g := onFloor(t)
+	press(g, engine.KeyEscape)
+	if text, _ := drawn(t, g); strings.Contains(text, itemSave) || !strings.Contains(text, itemQuit) {
+		t.Errorf("the pause menu of a world with no folder, wanted %q and not %q:\n%s", itemQuit, itemSave, text)
+	}
+	g = onFloor(t)
+	g.opts.SavePath = t.TempDir()
+	press(g, engine.KeyEscape)
+	if text, _ := drawn(t, g); !strings.Contains(text, itemSave) {
+		t.Errorf("the pause menu of a world with a folder has no %q:\n%s", itemSave, text)
+	}
+
+	const note = "a world is not kept here"
+	if text, _ := drawn(t, newGame(t)); !strings.Contains(text, note) {
+		t.Errorf("the title of a game with no folder does not say %q:\n%s", note, text)
+	}
+	for _, opts := range []Options{{Seed: 1, SavePath: t.TempDir()}, {Seed: 1, Worlds: t.TempDir()}} {
+		g, err := New(opts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if text, _ := drawn(t, g); strings.Contains(text, note) {
+			t.Errorf("the title with %+v says %q", opts, note)
 		}
 	}
 }
@@ -146,7 +176,7 @@ func TestThePauseMenuResumesAndQuits(t *testing.T) {
 	}{
 		{"Escape resumes", []engine.Key{engine.KeyEscape}, false},
 		{"Resume resumes", []engine.Key{engine.KeyEnter}, false},
-		{"Save and quit quits", []engine.Key{engine.KeyUp, engine.KeyEnter}, true},
+		{"Quit quits", []engine.Key{engine.KeyUp, engine.KeyEnter}, true},
 	} {
 		g := onFloor(t)
 		press(g, engine.KeyEscape)
