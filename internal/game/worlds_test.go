@@ -2,12 +2,14 @@ package game
 
 import (
 	"errors"
+	"fmt"
 	"math"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"glonk.dev/engine"
 
@@ -318,26 +320,65 @@ func TestSettingsReadFromAFileAreOnesTheGameHas(t *testing.T) {
 	}
 }
 
+// cellOf returns the cell where text first shows, on a frame of the game as it stands.
+func cellOf(t *testing.T, g *Game, text string) (x, y int) {
+	t.Helper()
+	screen, _ := drawn(t, g)
+	for y, line := range strings.Split(screen, "\n") {
+		if i := strings.Index(line, text); i >= 0 {
+			return utf8.RuneCountInString(line[:i]), y
+		}
+	}
+	t.Fatalf("%q is not on the screen:\n%s", text, screen)
+	return 0, 0
+}
+
 func TestAMenuFollowsThePointerAndTakesAClick(t *testing.T) {
 	g := newGame(t)
 	kb := engine.NewKeyboard()
-	drawn(t, g) // the menu is where it was last drawn
 
-	kb.MouseMove(g.menuX+1, g.menuY+1) // Settings
+	x, y := cellOf(t, g, itemSettings) // the menu is where it was last drawn
+	kb.MouseMove(x+1, y)
 	step(t, g, kb, 1)
 	if g.menu.Selected != 1 {
 		t.Fatalf("the pointer on line 1 picked line %d", g.menu.Selected)
 	}
-	kb.MouseMove(g.menuX+g.menuW, g.menuY+2) // beside Quit
+	drawn(t, g)
+	kb.MouseMove(x+40, y+1) // well beside Quit
 	step(t, g, kb, 1)
 	if g.menu.Selected != 1 {
 		t.Errorf("the pointer beside the menu picked line %d", g.menu.Selected)
 	}
 
-	kb.MouseMove(g.menuX, g.menuY+2)
+	x, y = cellOf(t, g, itemQuit)
+	kb.MouseMove(x, y)
 	kb.MouseDown(engine.MouseLeft)
 	if err := g.Update(frame, kb.Input()); !errors.Is(err, engine.ErrQuit) {
 		t.Errorf("a click on Quit returned %v, wanted ErrQuit", err)
+	}
+}
+
+func TestAClickOnALongListChoosesTheLineUnderThePointer(t *testing.T) {
+	// Twelve worlds and the title's own lines are more than a menu shows, so it scrolls.
+	dir := t.TempDir()
+	now := time.Now()
+	for i := range 12 {
+		saveWorld(t, dir, fmt.Sprintf("world %c", 'a'+i), world.Survival, 0, now.Add(-time.Duration(i)*time.Minute))
+	}
+	g := listing(t, dir)
+	kb := engine.NewKeyboard()
+	g.menu.Selected = 8 // far down the list, which then shows from the fourth world on
+
+	x, y := cellOf(t, g, "world e")
+	kb.MouseMove(x, y) // onto a line near the top of those shown
+	step(t, g, kb, 1)
+	if x2, y2 := cellOf(t, g, "world e"); x2 != x || y2 != y {
+		t.Fatalf("the list moved under the pointer: world e went from row %d to row %d", y, y2)
+	}
+	kb.MouseDown(engine.MouseLeft)
+	step(t, g, kb, 1)
+	if g.screen != worldChosen || g.list[g.chosen].name != "world e" {
+		t.Errorf("a click on world e chose %q, on screen %v", g.list[g.chosen].name, g.screen)
 	}
 }
 

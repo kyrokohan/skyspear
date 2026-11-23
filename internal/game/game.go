@@ -275,8 +275,6 @@ type Game struct {
 	newSeed int64
 	note    string // a line on the title of what went wrong, or what was done
 
-	menuX, menuY, menuW, menuRows int // where the menu was last drawn: its first line, and how many show
-
 	cols, rows     int        // the size of the frame in cells, once glonk has said
 	pointing       bool       // the pointer aims, and not the middle of the view
 	mouseX, mouseY int        // the cell the pointer was last in
@@ -457,7 +455,6 @@ func (g *Game) newWorld(seed int64) {
 func (g *Game) show(s screen) {
 	g.screen = s
 	g.menu = widget.Menu{Style: hudText}
-	g.menuRows = 0 // till the menu of this screen is drawn, a click is on no line of it
 	switch s {
 	case onTitle:
 		g.menu.Items = g.titleItems()
@@ -634,9 +631,6 @@ func (g *Game) Update(dt float64, in *engine.Input) error {
 		}
 	}
 	choice, chosen := g.menu.Update(in)
-	if c, ok := g.pointMenu(in); ok {
-		choice, chosen = c, true
-	}
 	if !chosen {
 		return nil
 	}
