@@ -137,6 +137,31 @@ func TestASailjawKeepsToItsWaterAndLungesAtWhatComesNear(t *testing.T) {
 	}
 }
 
+func TestTheHuntersOfTheWaterWaitForTheSecondNight(t *testing.T) {
+	// On the afternoon of the second day a sailjaw lets a player at the edge of its pond be.
+	g := pond(t, 2, 15.5, 20.9)
+	g.days = 1 + 0.6 - firstMorning
+	hold(t, g, seconds(8))
+	if c := g.fauna.all[0]; g.health != maxHealth || c.leap > 0 {
+		t.Errorf("on the afternoon of the second day a sailjaw lunged at a player at the edge of its pond: the player lost %v points", maxHealth-g.health)
+	}
+	// The water's hunters are about from the dusk of the second day, and the day's from its noon.
+	for _, c := range []struct {
+		kind render.Kind
+		hour float64
+		want bool
+	}{
+		{render.Sailjaw, 0.6, false}, {render.Sailjaw, 0.8, true},
+		{render.Deepmaw, 0.6, false}, {render.Deepmaw, 0.8, true},
+		{render.Sunback, 0.6, true}, {render.Daggercat, 0.6, true},
+	} {
+		f := fauna{hunted: true, day: 1 + c.hour}
+		if got := f.about(c.kind); got != c.want {
+			t.Errorf("at hour %.2f of the second day kind %v hunts: %v, wanted %v", c.hour, c.kind, got, c.want)
+		}
+	}
+}
+
 func TestSunbacksAndSailjawsAreFoundInTheirLands(t *testing.T) {
 	suns, jaws := 0, 0
 	for seed := int64(1); seed <= 6; seed++ {
