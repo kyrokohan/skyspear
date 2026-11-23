@@ -376,6 +376,14 @@ The world is saved when you choose **Save and leave**, which goes back to the li
 | `-mute` | play with no sound, and leave the sound device alone |
 | `-shot file.png` | draw one frame of play into a PNG and quit, to look at it without a terminal. A letter is a mark in its color where it stands |
 
+## In a web page
+
+The same game runs in a web page. `make page` builds it for the browser: `dist/skyspear.wasm.gz`, with the `wasm_exec.js` it needs beside it. The page that plays it, with glonk.js and xterm.js, is the studio site's. In a page:
+
+- **Nothing is kept.** A page has no folders, so each visit begins a new world, and the settings start as they do the first time. The title says so, and the pause menu says Quit.
+- **The sound starts at the first key or click,** as browsers ask.
+- **The flags do not apply,** and the mouse is always the game's.
+
 ## How it is drawn
 
 Two things draw into one frame, and glonk holds them together.
@@ -455,6 +463,7 @@ A test fails if the pictures in the repo are not what the generator draws.
 ```
 make check    # formatting, vet, and tests with the race detector
 make bench    # the time to draw the blocks, the clouds, the beasts and a whole frame
+make page     # the game for a web page, into dist
 ```
 
 The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.

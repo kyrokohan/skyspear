@@ -65,15 +65,29 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mandoc
       - run: make mancheck
 
+  # The build for a web page, as the release workflow makes it, under its 20 MB.
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: make page
+
   # The one name the rule on main asks for, as in every repository of the studio: it
   # passes only when every job above passed.
   check:
-    needs: [test, man]
+    needs: [test, man, page]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: test "$TEST" = success && test "$MAN" = success
+      - run: test "$TEST" = success && test "$MAN" = success && test "$PAGE" = success
         env:
           TEST: ${{ needs.test.result }}
           MAN: ${{ needs.man.result }}
+          PAGE: ${{ needs.page.result }}

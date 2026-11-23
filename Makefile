@@ -1,4 +1,4 @@
-.PHONY: run check mancheck assets bench
+.PHONY: run check mancheck page assets bench
 
 # The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
 # With it the game's tests take minutes, and more on a CI runner: so a package gets 20
@@ -24,6 +24,18 @@ check:
 mancheck:
 	@if command -v mandoc >/dev/null; then mandoc -T lint -W warning man/skyspear.6; \
 	else echo "mandoc is not installed: the manual page was not checked"; fi
+
+# The game for a web page, built as the studio's release workflow builds it: gzipped,
+# beside the wasm_exec.js of the Go that built it, which the page needs to start it.
+# Fails over 20 MB gzipped, the studio's limit. The page itself, with glonk.js and
+# xterm.js, is the site's.
+page:
+	mkdir -p dist
+	GOOS=js GOARCH=wasm go build -trimpath -ldflags "-s -w" -o dist/skyspear.wasm .
+	gzip -n -9 -f dist/skyspear.wasm
+	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/
+	@size=$$(wc -c <dist/skyspear.wasm.gz | tr -d ' '); echo "skyspear.wasm.gz is $$size bytes"; \
+		test $$size -le 20000000 || { echo "over 20 MB gzipped"; exit 1; }
 
 # Makes the pictures and the sounds again. The output is the same bytes every run.
 assets:

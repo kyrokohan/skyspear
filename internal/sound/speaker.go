@@ -2,6 +2,7 @@ package sound
 
 import (
 	"errors"
+	"runtime"
 	"time"
 
 	"github.com/ebitengine/oto/v3"
@@ -14,7 +15,8 @@ type Speaker struct {
 
 // Open starts the sound device playing what a mixer makes. It can be opened once in a
 // run of the program. A machine with no sound device gives an error, and the game is
-// played without sound.
+// played without sound. In a web page it does not wait for the device: a browser lets
+// sound start only on the first key or click, and oto starts it then.
 func Open(m *Mixer) (*Speaker, error) {
 	ctx, ready, err := oto.NewContext(&oto.NewContextOptions{
 		SampleRate:      Rate,
@@ -26,10 +28,12 @@ func Open(m *Mixer) (*Speaker, error) {
 	if err != nil {
 		return nil, err
 	}
-	select {
-	case <-ready:
-	case <-time.After(3 * time.Second):
-		return nil, errors.New("the sound device did not start")
+	if runtime.GOOS != "js" {
+		select {
+		case <-ready:
+		case <-time.After(3 * time.Second):
+			return nil, errors.New("the sound device did not start")
+		}
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
