@@ -52,14 +52,28 @@ jobs:
         run: go mod tidy -diff
       - run: make check RACE=${{ matrix.race }} RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
 
+  # The manual page. mandoc does not come with the Ubuntu runner; installed, it makes
+  # mancheck really check.
+  man:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the tool that checks the manual page
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mandoc
+      - run: make mancheck
+
   # The one name the rule on main asks for, as in every repository of the studio: it
-  # passes only when every test job passed.
+  # passes only when every job above passed.
   check:
-    needs: test
+    needs: [test, man]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: test "$RESULT" = success
+      - run: test "$TEST" = success && test "$MAN" = success
         env:
-          RESULT: ${{ needs.test.result }}
+          TEST: ${{ needs.test.result }}
+          MAN: ${{ needs.man.result }}
