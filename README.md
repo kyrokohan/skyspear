@@ -200,7 +200,7 @@ Make a new world in survival. The first night of a world is quiet, so use the fi
 - **The coal swamp** is low wet country that the water has soaked flat, a step or two over the sea. It is about one part in 25 of the world.
   - **Its ground is peat,** black and wet. A digging stick digs it, and a piece burns in a hearth for 240 seconds, three times as long as a log. Coal lies in seams two blocks under the top of it.
   - **Its pools are black:** still water, one or two deep, that stands to the level of the sea, between banks of peat. Look for a sail before you wade into one.
-  - **Scale trees** stand on the banks: a bare trunk 8 to 12 blocks tall, all diamonds where old leaves grew, with a small crown at the top. The trunk is a log like any other. One block of trunk in twelve also leaves a piece of amber. Amber has no use yet.
+  - **Scale trees** stand on the banks: a bare trunk 8 to 12 blocks tall, all diamonds where old leaves grew, with a small crown at the top. The trunk is a log like any other. One block of trunk in twelve also leaves a piece of amber. The camps want amber, and nothing is made of it.
   - Giant horsetails stand two and three blocks tall, with ferns and mushrooms between them.
   - **Rattlewings** are dragonflies as long as your arm, in ones and twos. They are the first thing that flies: one keeps a block and a half over the ground or the water, hangs in the air, darts off some new way, and never comes down. Its wings whirr. It does no harm. A hand's hit sends it off, and a spear's kills it.
   - **Logcrawlers** creep on the peat, alone: two blocks long, low, in red plates, on many legs. They do no harm and keep out of the water. Hit one and it curls up, both ends over its middle, for six seconds: curled, nothing hurts it. 8 points of health, 2 pieces of meat.
@@ -258,7 +258,7 @@ Make a new world in survival. The first night of a world is quiet, so use the fi
   - **A and D turn you, W dives,** a block down for every two, and **C lets go:** you fall from there, and it does not take you again until you are down. W held as you step off does not dive: let it go and press it again. It cannot climb: a glide starts high and ends low.
   - **It sets you down unhurt,** on the ground or in water, and takes to the air again. A wall does not end a glide: you go down along it.
 - **The steppe** is the cold land: snow, tussocks of dry grass through it, and a few trees no taller than five blocks. It takes your warmth at any time of the world. Its beasts stand on the snow.
-  - **Snowtusks** go in herds of three to five: three grown, five blocks tall, in long red hair, with a trunk and two tusks, and their young between them. Come within ten blocks of a young one and the grown ones turn on you, lower their heads and trumpet. Come within six, or hit one of the herd, and they charge, together: 7 points each, and you are thrown. 80 points of health, 10 pieces of meat, 4 hides, which is a fur cloak, and from a grown one two tusks. Tusks have no use yet.
+  - **Snowtusks** go in herds of three to five: three grown, five blocks tall, in long red hair, with a trunk and two tusks, and their young between them. Come within ten blocks of a young one and the grown ones turn on you, lower their heads and trumpet. Come within six, or hit one of the herd, and they charge, together: 7 points each, and you are thrown. 80 points of health, 10 pieces of meat, 4 hides, which is a fur cloak, and from a grown one two tusks. The camps want tusks, and nothing is made of them.
   - **Slowclaws** go alone, slow and shaggy, with long arms that end in claws. One takes no notice of you, however near. When it stops it stands up on its hind legs, three blocks tall, as it does to feed from a tree. Hit it and it stands up and comes at where you were, slowly: 6 points. Step away and it does not follow. 40 points of health, 6 pieces of meat and 3 hides.
   - **Howlers** hunt the steppe by night, in packs of four to six, from the second night. They come only to one who is on the steppe. You hear the howl first, from 48 blocks off, and eight seconds later the pack comes out where it howled. They are quicker than quickclaws and more of them: 12 points of health each, a bite of 3. They hunt the herds as well as you. Light holds them off, as it does quickclaws: a torch in your hand is enough.
   - **The daggercat** lives on the steppe, one in a place, and hunts by day. It sees you from 26 blocks, runs to within 16, and comes on from there at a walk, low. From eight blocks it snarls and springs, faster than you can run: 7 points, a third of all you have. Then it backs off for three seconds and comes again. A spring goes where you stood when it began, so two steps to a side save you. It lies still in the dark. It will not come within twelve blocks of you while you are by a fire. 30 points of health, 3 pieces of meat and 2 hides.
@@ -494,14 +494,13 @@ Each line is an open issue, to be built later.
 - Fire that spreads.
 - A torch that goes out in water.
 - Ash that falls and lies on the ground after an eruption.
-- Snow that falls and lies as blocks.
+- Snow that falls and lies as a thin layer: the steppe's ground is snow blocks, and the Long Winter whitens the ground in paint only.
 - Ice on the sea in the Long Winter.
 - Eruption rocks where the world is not loaded: a rock comes down only within about 100 blocks of you, so what you were too far off to see left nothing.
-- Star craters where the world is not loaded: a star falls only within about 100 blocks of you, so there are no craters where you were not.
 - A beast that digs or climbs out of a pit. The dread in one is let go when its time is up, as anywhere.
-- A giant's tail that reaches past its length: a thornback or a boulderback can be speared from beyond it at no risk.
-- Beasts that throw, and thrown things that hit you: only the player throws.
-- Beasts that fear a fire as such: quickclaws keep out of its light, and that is all.
+- A giant's tail that reaches a spear: it strikes a little past its tip, but a thornback or a boulderback can still be speared from beyond it at no risk.
+- Beasts that throw, and thrown things that hit you: only the player throws, and only an eruption's burning rocks hit you.
+- Beasts that fear a fire as such: quickclaws and howlers keep out of its light, a daggercat waits outside it, the dread keeps off a big one, and the rest pay it no heed.
 - A shieldbrow's charge that shakes the ground.
 - A tame mossback that carries things: it only follows.
 - Riding a mossback, a cloudgrazer or the dread.
@@ -517,9 +516,10 @@ Each line is an open issue, to be built later.
 - A view of your body from the front, and its own way of standing when it swims or flies.
 - A smaller body when you crouch: it is drawn lower, but takes as much room as when you stand.
 - A view that follows the mouse without a button held.
-- The I screen in a small terminal: it needs about 25 rows in creative, and 21 rows and 90 columns in survival; a hearth needs 25 rows, and a clay pot 29.
+- The I screen in a small terminal: it needs 41 rows in creative, and 21 rows and 89 columns in survival; a hearth needs 25 rows, and a clay pot 29.
 - A clay pot or a hearth that opens in creative, where every block is at hand.
 - Renaming a world, or making a copy of one.
+- Worlds that carry over to a later release: a world saved by an older version of the save does not open.
 - Sounds that echo in a cave or are muffled behind a wall.
 - A painting bigger than one face.
 - A way to wash or scrape a painting off, other than breaking its block.
