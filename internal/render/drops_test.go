@@ -5,8 +5,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/assets"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/assets"
+	"usr.games/skyspear/internal/world"
 )
 
 // sum is the brightness of a canvas, added up over every pixel.

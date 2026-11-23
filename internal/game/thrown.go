@@ -5,9 +5,9 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // Things that fly. R throws the spear in hand, and with a sling in hand a pebble of

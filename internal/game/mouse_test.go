@@ -6,7 +6,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // The size of the frame in these tests, in cells.

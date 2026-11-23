@@ -3,8 +3,8 @@ package game
 import (
 	"testing"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/world"
 )
 
 var skyIronTools = []world.Item{world.SkyIronKnife, world.SkyIronPick, world.SkyIronAxe, world.SkyIronSpear}

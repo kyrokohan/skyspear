@@ -10,7 +10,7 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // fromBehind switches a game to the view from behind the player.

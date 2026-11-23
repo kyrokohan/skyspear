@@ -7,9 +7,9 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/assets"
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/assets"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // campGame is a game of a seed's world with the player flying 12 blocks from the fire of

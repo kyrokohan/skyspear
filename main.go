@@ -12,8 +12,8 @@ import (
 
 	"glonk.dev/engine"
 
-	"github.com/kyrokohan/skyspear/internal/game"
-	"github.com/kyrokohan/skyspear/internal/sound"
+	"usr.games/skyspear/internal/game"
+	"usr.games/skyspear/internal/sound"
 )
 
 func main() {

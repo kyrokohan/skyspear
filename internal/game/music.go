@@ -4,8 +4,8 @@ import (
 	"math"
 	"math/rand/v2"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // The music of the tribe. At night, at any fire where two or more people sit, one

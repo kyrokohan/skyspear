@@ -3,8 +3,8 @@ package game
 import (
 	"testing"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // nightCamp is floorCamp at midnight, its people seated round the fire, with nothing

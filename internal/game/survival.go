@@ -3,8 +3,8 @@ package game
 import (
 	"math"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // The player's body in survival. Health and food are points; air is seconds of breath.

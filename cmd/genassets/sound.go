@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
+	"usr.games/skyspear/internal/sound"
 )
 
 // The sounds are made here too, from the same fixed hash: noise shaped by filters and

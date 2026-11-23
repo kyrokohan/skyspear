@@ -6,7 +6,7 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"github.com/kyrokohan/skyspear/internal/render"
+	"usr.games/skyspear/internal/render"
 )
 
 // About riding.

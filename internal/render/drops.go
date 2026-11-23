@@ -7,9 +7,9 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"github.com/kyrokohan/skyspear/internal/assets"
-	"github.com/kyrokohan/skyspear/internal/tile"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/assets"
+	"usr.games/skyspear/internal/tile"
+	"usr.games/skyspear/internal/world"
 )
 
 // Lying is a thing lying on the ground, as it is drawn.
