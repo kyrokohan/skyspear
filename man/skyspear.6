@@ -1,0 +1,187 @@
+.Dd November 22, 2026
+.Dt SKYSPEAR 6
+.Os
+.Sh NAME
+.Nm skyspear
+.Nd a prehistoric lost world in the terminal
+.Sh SYNOPSIS
+.Nm
+.Op Fl mouse Ns = Ns Ar bool
+.Op Fl mute
+.Op Fl seed Ar n
+.Op Fl shot Ar file.png
+.Op Fl world Ar folder
+.Op Fl worlds Ar folder
+.Sh DESCRIPTION
+.Nm
+is a block-building game of a prehistoric lost world, drawn in the terminal.
+You are a cave person among dinosaurs, fire mountains and falling stars, and
+you begin with nothing.
+Each night a comet grows among the stars, and on the twelfth it arrives.
+Make fire, hunt or hide, paint what you have met, and win the trust of a camp
+until its people come to live at your fire.
+The art and the sounds are made by code.
+.Pp
+A world has no end and is made from a seed.
+It is played in one of two ways, chosen when it is made:
+.Bl -tag -width Ds
+.It survival
+You dig what you need, carry it, eat and stay alive.
+The first night is quiet; from the second, hunters come in the dark.
+.It creative
+Every block is at hand, and nothing hurts you.
+.El
+.Pp
+The title lists the worlds, the last played first.
+Choose one to play it or to delete it, or make a new one: it asks for a name,
+a seed, and how it is played.
+A world is saved when you leave it, and also on
+.Ic Ctrl-C
+or when the window closes.
+.Pp
+Use a terminal that reports key releases, such as Ghostty, kitty, WezTerm,
+foot, iTerm2 or Alacritty: there you can walk and turn at once.
+In other terminals only one key stays held at a time, and the game says so.
+Every cell is two pixels, so a bigger window is a sharper picture, and true
+color looks best.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl mouse Ns = Ns Ar bool
+With
+.Cm false ,
+leave the pointer to the terminal, to select text.
+The default is
+.Cm true :
+the mouse aims, breaks and places.
+.It Fl mute
+Play with no sound, and leave the sound device alone.
+A machine with no sound device plays in silence too.
+.It Fl seed Ar n
+The number a new world is made from, offered as its seed.
+The same number makes the same world.
+0, the default, takes one from the clock.
+.It Fl shot Ar file.png
+Draw one frame of play into a PNG and quit, without a terminal.
+.It Fl world Ar folder
+Play only the world in
+.Ar folder ,
+with no list.
+.It Fl worlds Ar folder
+List the worlds in
+.Ar folder
+in place of the usual one; see
+.Sx FILES .
+.El
+.Sh KEYS
+.Bl -tag -width Ds
+.It Ic W A S D
+Walk and strafe.
+In a galewing's glide,
+.Ic W
+dives and
+.Ic A
+and
+.Ic D
+turn.
+.It arrow keys
+Look.
+.It Ic Space
+Jump, swim up, or rise when flying.
+On a beast you ride, jump or charge.
+.It Ic X
+Sink when flying.
+.It Ic F
+Flying on and off, in creative.
+.It Ic C
+Crouch, and stand again: slow, low and quiet.
+On a beast you ride, get down; in a glide, let go.
+.It Ic V
+See through your eyes, or from behind your shoulder.
+.It Ic L
+The next of sixteen looks for your body.
+.It Ic Q
+Break the block aimed at, or hit the creature aimed at; held, it goes on.
+.It Ic E
+Place the block aimed at, and use what is aimed at with what is in your hand:
+eat, feed a young beast, get on a beast of yours, paint a face of rock or read
+a painting, open a clay pot or a hearth, lie down on a fur bed, or light
+torches at a fire.
+Held with a fire drill on a hearth, it lights the hearth.
+Pressed on a person, it shows them what you hold, to trade; crouched, it gives
+it.
+.It Ic R
+Throw the spear in your hand, or with a sling a pebble; held, it goes on.
+.It Ic 1 No to Ic 9 , Ic Tab
+Pick a slot of the hotbar, or the next one.
+.It Ic I
+Your things: move them between the hotbar and the pack, and make things from
+them.
+.It Ic T
+Move the clock on six hours.
+.It Ic F3
+Frame numbers, the seed, the day and the hour, and the days until the comet
+arrives.
+.It Ic Esc
+The pause menu, with these keys on it; on a menu, back.
+.It Ic Ctrl-C
+Save and quit.
+.El
+.Pp
+Letters work in either case.
+.Sh MOUSE
+Whichever was used last aims: move or click the mouse and the pointer aims,
+press an arrow key and the middle of the view aims again.
+.Bl -tag -width Ds
+.It left button
+Break, or hit; held still, it goes on.
+Held and dragged, it turns the view, a cell at a time.
+.It right button
+Place.
+.It wheel
+Pick a slot of the hotbar.
+.El
+.Pp
+A click on a slot of the hotbar picks it, a click in the bag takes or puts
+down what is in a slot, and a click on a menu chooses a line.
+.Sh ENVIRONMENT
+.Bl -tag -width XDG_CONFIG_HOME
+.It Ev COLORTERM
+.Cm truecolor
+or
+.Cm 24bit
+draws in true color.
+Inside tmux or over ssh, set it if the terminal can show true color.
+.It Ev TERM
+Read with
+.Ev COLORTERM
+to choose the colors.
+.It Ev HOME
+Where the config folder is, on macOS and on Linux.
+.It Ev XDG_CONFIG_HOME
+On Linux, the config folder, in place of
+.Pa ~/.config .
+.El
+.Sh FILES
+The config folder is
+.Pa ~/Library/Application Support
+on macOS and
+.Pa ~/.config
+on Linux.
+.Bl -tag -width Ds
+.It Pa skyspear/worlds/
+The worlds, one folder each, named as the world was named.
+Each holds
+.Pa world.json
+and one small file for each chunk that was changed; the rest of a world is
+made again from its seed.
+.It Pa skyspear/settings.json
+The settings: mouse speed, view distance, field of view, volume, whether the
+view shakes, and the view last chosen.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+The README, at
+.Lk https://github.com/usrgames/skyspear ,
+holds the whole of the game's rules.
