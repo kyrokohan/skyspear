@@ -462,13 +462,13 @@ A test fails if the pictures in the repo are not what the generator draws.
 ## Development
 
 ```
-make check    # formatting, vet, and tests with the race detector
+make check    # formatting, vet, and tests; RACE=-race adds the race detector
 make bench    # the time to draw the blocks, the clouds, the beasts and a whole frame
 make page     # the game for a web page, into dist
 make media    # the recording for the game's page on the site, into dist/media
 ```
 
-The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
+The race detector needs cgo. CI runs the tests with it on Linux.
 
 | Package | Purpose |
 |---|---|
