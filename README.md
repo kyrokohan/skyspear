@@ -478,7 +478,7 @@ The race detector needs cgo. Where there is no C compiler, run `make check RACE=
 | `internal/tile` | the names of the tiles in the strip |
 | `cmd/genassets` | draws the pictures and makes the sounds |
 
-Skyspear uses glonk v0.12.0, and oto v3.5.1 for sound.
+Skyspear uses glonk v0.16.0, and oto v3.5.1 for sound.
 
 ## Not in yet
 
