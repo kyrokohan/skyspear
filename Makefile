@@ -1,9 +1,10 @@
 .PHONY: run check mancheck page media assets bench
 
-# The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
-# With it the game's tests take minutes, and more on a CI runner: so a package gets 20
-# minutes, not go test's 10, before it is taken for hung.
-RACE ?= -race
+# The race detector is off unless asked for, with `make check RACE=-race`: with it the
+# game's tests take minutes, more than the release's build job, which runs `make check`,
+# allows. CI asks for it on Linux. It needs cgo. A package gets 20 minutes, not go test's
+# 10, before it is taken for hung.
+RACE ?=
 
 # RUN and SKIP narrow the tests to those whose names match, or do not: CI shares the
 # slow run of the race detector out between two machines with them. Empty, all run.
