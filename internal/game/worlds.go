@@ -226,34 +226,3 @@ func (g *Game) typeIn(in *engine.Input) {
 		g.show(choosing)
 	}
 }
-
-// pointMenu reads the mouse over the menu where it was last drawn: moving onto a line
-// picks it, and a click chooses it.
-func (g *Game) pointMenu(in *engine.Input) (choice int, chosen bool) {
-	x, y, ok := in.MousePos()
-	if !ok || g.menuRows == 0 {
-		return -1, false
-	}
-	moved := x != g.mouseX || y != g.mouseY
-	g.mouseX, g.mouseY = x, y
-	if x < g.menuX || x >= g.menuX+g.menuW || y < g.menuY || y >= g.menuY+g.menuRows {
-		return -1, false
-	}
-	// The rows the menu shows, as widget.Menu scrolls them.
-	n, top := len(g.menu.Items), 0
-	if n > g.menuRows {
-		top = min(max(g.menu.Selected-g.menuRows/2, 0), n-g.menuRows)
-	}
-	i := top + y - g.menuY
-	if i >= n {
-		return -1, false
-	}
-	if moved && n <= g.menuRows {
-		g.menu.Selected = i // a list that scrolls would move from under the pointer
-	}
-	if in.MouseStarted(engine.MouseLeft) {
-		g.menu.Selected = i
-		return i, true
-	}
-	return -1, false
-}

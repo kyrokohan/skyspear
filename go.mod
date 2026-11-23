@@ -4,7 +4,7 @@ go 1.27.2
 
 require (
 	github.com/ebitengine/oto/v3 v3.5.1
-	glonk.dev v0.12.0
+	glonk.dev v0.16.0
 )
 
 require (
