@@ -2,13 +2,17 @@
 
 [![ci](https://github.com/kyrokohan/skyspear/actions/workflows/ci.yml/badge.svg)](https://github.com/kyrokohan/skyspear/actions/workflows/ci.yml)
 
-A block-building game that runs in the terminal, built on [glonk](https://glonk.dev).
-
-**Skyspear is turning into a prehistoric lost world:** cave people among dinosaurs, fire mountains and falling stars. [The design](docs/design.md) says where it is going. This page says what is in the game today: so far the land has turned old, you are a cave person in it, and the first beasts live in it: herds of buglers, flocks of nippers, mossbacks you can tame, quickclaws that hunt by night, and the giants: shieldbrows that guard their young, thornbacks, boulderbacks, cloudgrazers whose steps shake the ground, and the dread, which hunts everything. On the cold steppe go herds of snowtusks, in long hair, and slowclaws, and it has hunters of its own: packs of howlers by night, and the daggercat by day. In the coal swamp a sailjaw lies in a black pool with only its sail out of the water, and sunbacks, slow in the morning, are quick by noon. Out at sea lakenecks carry their heads high over the water, schools of leapfins leap, and the deepmaw hunts where the water is deep. Over the shore galewings soar in circles on wings eight blocks across, and in the badlands stiltwings, as tall as trees, stalk on foot and take to the air when you come near. Some herds keep a nest, and an egg can be stolen from it, if you are quick. By a fire it hatches, and what comes out is yours to raise. A fire mountain smokes on the horizon, with hot springs and geysers at its foot and a lava tube in its side, and every few days it erupts. Stars streak the night sky, and now and then one comes down near you and leaves a crater with sky iron in it. Among the stars stands the Skyspear, a comet that grows each night, and on the twelfth it arrives: the Great Fall, and after it the Long Winter, four days of ash, frost and cold. Your tools are of flint and wood, a spear is thrown and a sling throws pebbles, and fire is found, carried and made: a struck tree burns, a torch lights your way, and a hearth cooks. Other people live in camps in the green lands, show over their heads, in pictures, what they want, and trade with you by showing, and a camp that trusts you sends one of its people to live at your fire and work there: keep it, gather, knap and guard it. Until now it was called gocraft, and the game as it was then is tagged `v0.1.0`.
+A block-building game of a prehistoric lost world, in the terminal, built on [glonk](https://glonk.dev). You are a cave person among dinosaurs, fire mountains and falling stars, and you begin with nothing. Each night a comet grows among the stars, and on the twelfth it arrives. Make fire, hunt or hide, paint what you have met, and win the trust of a camp until its people come to live at your fire.
 
 ![A cave person at a camp by night, seen from behind: the comet among the stars, the smoke of the camp's fire going up, and the red glow of a fire mountain far off, drawn in terminal cells](docs/shot.png)
 
-Walk a world with no end, made from a seed, in lands older than grass: a prairie of ferns and horsetails, a jungle of tree ferns, a highland of umbrella pines, gold fan-leaf trees and redwoods, red badlands that rise in mesas, where the skeletons of great beasts lie, and a coal swamp of black pools under scale trees. Tar pits lie in the swamp and the badlands, and hold what walks into them. A journey from where you begin stands a fire mountain, with a lake of lava in its crater: its smoke is on the horizon from the first morning. Round them are seas and shores, a cold steppe of snow, tussocks and dwarf trees, and bare crags, with caves and ores under them, drifting clouds over them, mossbacks grazing on the moss, and herds of buglers that call to each other through the crests on their heads. The sun crosses the sky and sets, the stars come out, and the caves are dark until you bring a torch: in survival, quickclaws come out in the dark and hunt you, and only light holds them off. You are a cave person, seen through your own eyes or from behind your shoulder. Play it in survival, where you dig what you need, carry it, eat and stay alive, or in creative, with every block and nothing to fear. Break blocks and place your own, with the keys or the mouse, look round by dragging, and find the world as you left it the next time. The art and the sounds are original, and made by code in this repo.
+- **Lands older than grass,** in a world with no end made from a seed: a prairie of ferns, a jungle of tree ferns, a highland of redwoods, red badlands with the skeletons of great beasts, a coal swamp with tar pits, a cold steppe, and the sea. A journey off stands a fire mountain, with hot springs at its foot, and every few days it erupts.
+- **Twenty-two kinds of beast:** herds of buglers, quickclaws that hunt by night and keep out of light, giants whose steps shake the ground, and the dread, which hunts everything. Steal an egg, hatch it by a fire, and ride what grows from it; a galewing carries you in a glide.
+- **Stone tools and fire:** flint is knapped into tools, a spear is thrown and a sling throws pebbles. Fire is found in a tree that lightning struck, carried as a torch, and made with a drill in a hearth, which cooks.
+- **A sky that falls:** stars come down and leave sky iron. The comet is the Skyspear, and when it arrives it brings the Great Fall, and after it the Long Winter: four days of ash, frost and cold.
+- **Paintings and people:** paint what you have met on rock, and read it back as a record. People live in camps and trade by showing, and those who trust you come to your fire to keep it, gather, knap and guard it.
+
+Play in survival, where you dig what you need, eat and stay alive, or in creative, with every block and nothing to fear. You see through your own eyes or from behind your shoulder. The art and the sounds are original, and made by code in this repo. [The design](docs/design.md) is how the game was planned. Until now it was called gocraft, and the game as it was then is tagged `v0.1.0`.
 
 ## Install and run
 
@@ -60,6 +64,17 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 - While the game runs, the terminal cannot select text with the mouse. `-mouse=false` gives the pointer back to it.
 - Letters work in either case, and Ctrl-C quits (and saves).
 
+## Your first night
+
+Make a new world in survival. The first night of a world is quiet, so use the first day and night to get ready for the second.
+
+1. **Wood and fiber.** Break a tree trunk with Q, by hand, for logs. Press I to make four sticks from a log. Break ferns or tussocks of dry grass for fiber: three make a cord.
+2. **Stone and flint.** Break stone for cobble, and a flint seam or gravel for flint. Four cobble make a knapping stone. Put it down, stand by it, and knap a hand axe, a flint knife or a flint pick.
+3. **A fire.** Eight cobble make a hearth. Put logs in it, make a fire drill (a stick, a log and a cord), and hold E on the hearth with the drill for six seconds. A log burns for 80 seconds, and a night is five minutes, so give it four.
+4. **Food.** Q on a bush gives berries. A full stomach lasts a day. A hearth cooks meat: 12 points of food against 5 raw.
+5. **The second night.** Quickclaws come, in packs of two or three. You cannot outrun one, but it stops about four blocks from a torch or a hearth that burns: stay in the light. Make a spear from three sticks. A torch is a stick and resin, which one pine or redwood log in five leaves. Light it at the fire and set it down, and it burns for ever.
+6. **Later.** A fur bed (3 hides and 6 moss) is where you wake, and at night it sleeps you to the morning. On the steppe the daggercat hunts by day. From the third morning the dread may come, and only three fires close together hold it. The comet arrives on the twelfth night.
+
 ## Survival and creative
 
 **New world** asks how the world is played, and the world keeps that.
@@ -83,7 +98,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 
 ![The card of the painted daggercat, open over the cliff: the picture large, and under it its name and what you know of it](docs/card.png)
 
-- **Camps.** Other people live in the green lands, the prairie, the highland and the jungle, in camps the seed puts there: a fire on a ring of stones, on ground made level round it, and two or three huts of hide stretched over poles. One is always 120 to 200 blocks from where a world begins, and a camp's smoke stands high, so you see it from far off. Three to five people live in a camp, no two alike. By day they walk about it, and at night they sit round its fire. Come within 10 blocks and each shows over their head, in a picture, what they want: amber, a tusk or crystal, meat, hide, flint or ochre. A camp's fire goes out only if the stone under it is broken, and then the camp has nobody. A hut breaks into hide. A world made before camps has none in the ground it had already made.
+- **Camps.** Other people live in the green lands, the prairie, the highland and the jungle, in camps the seed puts there: a fire on a ring of stones, on ground made level round it, and two or three huts of hide stretched over poles. The first lies 120 to 200 blocks from the middle of the world, and you begin on open ground near that middle. A camp's smoke stands high, so you see it from far off. Three to five people live in a camp, no two alike. By day they walk about it, and at night they sit round its fire. Come within 10 blocks and each shows over their head, in a picture, what they want: amber, a tusk or crystal, meat, hide, flint or ochre. A camp's fire goes out only if the stone under it is broken, and then the camp has nobody. A hut breaks into hide. A world made before camps has none in the ground it had already made.
 - **Trade.** Hold a thing and press E on a person. If their camp wants it, they show over their head what they would give for one, with how many, and E again while they show it trades. For anything else, or an empty hand, they show what they want. Each camp wants one precious thing, amber, a tusk or crystal, and two plain ones, and gives flint or resin and two dear things: cooked meat, a clay pot, a hard spear, obsidian or a fur cloak. The more a thing is worth, the more they give for it. Crouch and press E to give one as a gift: they give nothing back. After a trade or a gift they hold up a hand in thanks, and want the next thing their camp wants. A camp trusts you a little more for each trade, more for each gift, and most when you kill a hunter or a guard beast within 48 blocks of its fire, where its people see it.
 
 ![A camp on the prairie by day: huts of hide on poles, people by its fire, its smoke going up, and two cloudgrazers behind](docs/camp.png)
@@ -152,7 +167,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
   - **Hunters are bold:** the ashen day is no light to a quickclaw, so they come at noon as at midnight. A fire's light still holds them off.
 - **Tools of obsidian** are knapped at a knapping stone, as flint is. They hit hardest and dig fastest, and are worn out after 40 uses, where flint on a handle lasts 130.
   - An obsidian knife (an obsidian, a stick and a cord) hits for 5 and carves a kill.
-  - An obsidian pick (3 obsidian, 2 sticks and a cord) digs four times as fast as a hand, and is the one tool that breaks out crystal. Crystal shards have no use yet.
+  - An obsidian pick (3 obsidian, 2 sticks and a cord) digs four times as fast as a hand, and breaks out crystal, as a sky iron pick does. The camps want crystal shards, and nothing is made of them.
   - An obsidian spear (an obsidian, 3 sticks and a cord) hits for 5, reaches a block farther, and takes 7 thrown.
 - **Tools of sky iron** are hammered cold at a knapping stone. They are the strongest there are and last longest, 400 uses, where obsidian lasts 40.
   - A sky iron knife (a lump, a stick and a cord) hits for 6 and carves a kill.
@@ -177,7 +192,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 
 - **Giants that stand their ground.** Three armed plant-eaters do not run from you. Each is few, strong and worth a great deal of meat, and each can be killed, with work. A giant is met by a spear or a hand all along its body, climbs a step of two blocks, and is too heavy for a hit to knock back.
   - **Shieldbrows** are horned, with a shield of bone behind the head, and go as a family on the prairie: two grown and one or two young. Come within ten blocks of a young one and a grown one turns on you, lowers its head and bellows. Come within six, or hit one of the family, and it charges at 7 blocks a second: 6 points, and you are thrown. It cannot turn fast, so something solid between you saves you. Then it goes back to its young. It charges a quickclaw the same way. 60 points of health, 8 pieces of meat and 3 hides.
-  - **Thornbacks** carry plates along the back and four spikes on the tail, and go alone in the highland and the jungle. Within six blocks of one it rattles and turns its tail to you; within reach of the tail it strikes, every second and a half: 5 points, and you are thrown. 45 points of health, 6 pieces of meat and 2 hides.
+  - **Thornbacks** carry plates along the back and four spikes on the tail, and go alone in the highland and the jungle. Within six blocks of one it rattles and turns its tail to you; within reach of the tail it strikes, every 1.6 seconds: 5 points, and you are thrown. 45 points of health, 6 pieces of meat and 2 hides.
   - **Boulderbacks** are low, slow and armored, with a club at the end of the tail, and go alone in the badlands. The armor takes 3 points off every hit: a hand or a stab does nothing, a club 1, a thrown spear 2 and a thrown hardened spear 3. The club strikes for 7. 50 points of health, 6 pieces of meat and 2 hides.
 
   - **Cloudgrazers** are the giants among them: a long neck that reaches 13 blocks up, a tail as long, 20 blocks from nose to tail. They go in pairs on the prairie and the shore, slowly, walk through the leaves of trees, and take no notice of you. One cannot be hurt and does not run: a spear thrown at it lies where it fell. Keep out from under it: a foot that comes down on you takes 8 points and throws you aside.
@@ -188,8 +203,8 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
   - Giant horsetails stand two and three blocks tall, with ferns and mushrooms between them.
   - **Rattlewings** are dragonflies as long as your arm, in ones and twos. They are the first thing that flies: one keeps a block and a half over the ground or the water, hangs in the air, darts off some new way, and never comes down. Its wings whirr. It does no harm. A hand's hit sends it off, and a spear's kills it.
   - **Logcrawlers** creep on the peat, alone: two blocks long, low, in red plates, on many legs. They do no harm and keep out of the water. Hit one and it curls up, both ends over its middle, for six seconds: curled, nothing hurts it. 8 points of health, 2 pieces of meat.
-  - **Sunbacks** hunt the swamp and the badlands by day, alone, from the third day: as long as you are tall, low, with a sail the color of fire on the back. **The sun warms one.** At noon it runs 6 blocks a second, faster than you walk. At sunrise and at sunset it has four tenths of that, and you walk away from it. It outruns you through the middle two thirds of the day. In the Long Winter there is no sun, and it is slow all day. In the dark it lies still. 35 points of health, a bite of 6, 4 pieces of meat and 2 hides.
-  - **Sailjaws** lie in the pools of the swamp and in still shallows by the swamp and the jungle, one in a place: twice a sunback every way, with jaws as long as you are tall. One lies at the top of the water with its back under it, and **only its sail stands out.** Under the water it is a dim shape. From more than seven blocks it takes no notice of you. From the second night on, come within five and it lunges, out of the water if it must: 9 points. Two steps to a side save you from a lunge, and on land it is slower than you. It follows no more than ten blocks from where it lay, and then goes back to its water. 60 points of health, 6 pieces of meat and 3 hides.
+  - **Sunbacks** hunt the swamp and the badlands by day, alone, from noon of the second day: as long as you are tall, low, with a sail the color of fire on the back. **The sun warms one.** At noon it runs 6 blocks a second, faster than you walk. At sunrise and at sunset it has four tenths of that, and you walk away from it. It outruns you through the middle two thirds of the day. In the Long Winter there is no sun, and it is slow all day. In the dark it lies still. 35 points of health, a bite of 6, 4 pieces of meat and 2 hides.
+  - **Sailjaws** lie in the pools of the swamp and in still shallows by the swamp and the jungle, one in a place: bigger than a sunback every way, with jaws as long as you are tall. One lies at the top of the water with its back under it, and **only its sail stands out.** Under the water it is a dim shape. From more than seven blocks it takes no notice of you. From noon of the second day, come within five and it lunges, out of the water if it must: 9 points. Two steps to a side save you from a lunge, and on land it is slower than you. It follows no more than ten blocks from where it lay, and then goes back to its water. 60 points of health, 6 pieces of meat and 3 hides.
 - **Tar pits** lie in the swamp and the badlands, where the seed puts them: a round black pool six to ten blocks across and three deep, level with the ground, with the bones of what it caught standing out of it.
   - **Tar holds you.** In it you crawl, at a fifth of a walk, and you sink, 0.08 blocks a second, whatever you do: a jump does not lift you. Your head is under in about twenty seconds, and then your air goes as it does in water.
   - **At the edge you climb out:** walk into the bank and you go up it. From the middle of the widest pit that is six seconds of crawling.
@@ -198,7 +213,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 - **The sea has beasts of its own,** which swim. Each keeps to water deep enough for it, lies at the top of it or goes down in it, and never comes onto a bank. None is under ice.
   - **Lakenecks** lie far out, where the water is five deep or more, in twos and threes: a broad body just under the water, and a neck as long as the rest of it that stands up out of it. Their moan carries over the water. They are shy. Come within twelve blocks and they sink, three blocks down, and swim off faster than you swim. Left alone they come up again. 40 points of health, 6 pieces of meat and 2 hides.
   - **Leapfins** go in schools of four to seven, where the water is three deep or more: dark above and white under, with a long beak and a fin that cuts the water. Every few seconds one leaps clear of it. They do not fear you. Swim within 22 blocks of a school and it comes, and keeps by you as you swim. 6 points of health, 2 pieces of meat.
-  - **The deepmaw** is the hunter of the deep: twelve blocks long, a quarter of it jaws, alone. It keeps to water six deep or more and lies three blocks down, a long shadow, until it has seen its prey: a lakeneck, a leapfin, or you, from 26 blocks, from the second night on. **Then its back breaks the water,** and it comes, at 7 blocks a second: 10 points a bite, half of all you have, and another every two and a half seconds.
+  - **The deepmaw** is the hunter of the deep: twelve blocks long, a quarter of it jaws, alone. It keeps to water six deep or more and lies three blocks down, a long shadow, until it has seen its prey: a lakeneck, a leapfin, or you, from 26 blocks, from noon of the second day. **Then its back breaks the water,** and it comes, at 7 blocks a second: 10 points a bite, half of all you have, and another every two and a half seconds.
   - **In the shallows you are safe.** A deepmaw goes for you only while you are in water six deep or more, and it does not come into less: it stops at the edge of the deep. Out of the water you are nothing to it. Shores, ponds and the pools of the swamp are too shallow for one. 160 points of health, 12 pieces of meat and 4 hides.
   - **Water is seen into, and not through.** What lies under it fades as it deepens, and ten blocks down it is gone. A beast in the water is a dim shape, and one that lies deep is not seen. With your eyes under water you see twenty blocks.
 - **Two great beasts have wings.**
@@ -245,7 +260,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
   - **Snowtusks** go in herds of three to five: three grown, five blocks tall, in long red hair, with a trunk and two tusks, and their young between them. Come within ten blocks of a young one and the grown ones turn on you, lower their heads and trumpet. Come within six, or hit one of the herd, and they charge, together: 7 points each, and you are thrown. 80 points of health, 10 pieces of meat, 4 hides, which is a fur cloak, and from a grown one two tusks. Tusks have no use yet.
   - **Slowclaws** go alone, slow and shaggy, with long arms that end in claws. One takes no notice of you, however near. When it stops it stands up on its hind legs, three blocks tall, as it does to feed from a tree. Hit it and it stands up and comes at where you were, slowly: 6 points. Step away and it does not follow. 40 points of health, 6 pieces of meat and 3 hides.
   - **Howlers** hunt the steppe by night, in packs of four to six, from the second night. They come only to one who is on the steppe. You hear the howl first, from 48 blocks off, and eight seconds later the pack comes out where it howled. They are quicker than quickclaws and more of them: 12 points of health each, a bite of 3. They hunt the herds as well as you. Light holds them off, as it does quickclaws: a torch in your hand is enough.
-  - **The daggercat** lives on the steppe, one in a place, and hunts by day. It sees you from 26 blocks and comes on at a walk, low. From eight blocks it snarls and springs, faster than you can run: 7 points, a third of all you have. Then it backs off for three seconds and comes again. A spring goes where you stood when it began, so two steps to a side save you. It lies still in the dark. It will not come within twelve blocks of you while you are by a fire. 30 points of health, 3 pieces of meat and 2 hides.
+  - **The daggercat** lives on the steppe, one in a place, and hunts by day. It sees you from 26 blocks, runs to within 16, and comes on from there at a walk, low. From eight blocks it snarls and springs, faster than you can run: 7 points, a third of all you have. Then it backs off for three seconds and comes again. A spring goes where you stood when it began, so two steps to a side save you. It lies still in the dark. It will not come within twelve blocks of you while you are by a fire. 30 points of health, 3 pieces of meat and 2 hides.
 - **The ground shakes.** Each step of a cloudgrazer is a thud heard from 90 blocks off, and within 40 your view shakes with it: a little from far, hard from five blocks. `Ground shake` in the settings turns the shaking off and leaves the sound.
 
 ![Two cloudgrazers by a pond, their necks up among the leaves of the trees, with a cave person before them](docs/cloudgrazers.png)
@@ -297,7 +312,7 @@ The game as it was under its old name still installs, as `gocraft`: `go install 
 - **Quickclaws** are feathered hunters as tall as you, in packs of two or three, in survival only. They come out where it is dark, at night under the sky or in a cave, 16 to 36 blocks from you, and they go when the day comes. The first night of a world is quiet: they come from the second.
   - They run a little faster than you walk, so you cannot outrun one. A bite takes 3 points, once a second.
   - **Light holds them.** A quickclaw will not step into light: it stops about four blocks from a torch, in your hand or set down, or from a hearth that burns, and waits, and its eyes shine in the dark.
-  - They hunt the herds too. With no player to go for, a quickclaw goes for the nearest bugler or nipper, and stands over a kill for a quarter of a minute. The meat is there for whoever takes it.
+  - They hunt the herds too. With no player to go for, a quickclaw goes for the nearest beast within 16 blocks that can be killed and does not hunt, and stands over a kill for a quarter of a minute. The meat is there for whoever takes it.
   - A quickclaw has 10 points of health, so a sky iron knife kills it in two hits. A hit only sets it back for a moment, unless it is badly hurt with none of its pack within ten blocks: then it runs.
   - Quickclaws are not saved, and they lose you when you faint or sleep.
 ![A cave person by a torch at night, with two pairs of shining eyes in the dark beyond its light](docs/night.png)
@@ -391,7 +406,7 @@ The comet is one number, how near it is, which the game works out from the day a
 
 The Great Fall is by the clock too: it begins a minute and a half before the midnight the comet arrives, and how far it has got is the day and nothing else. So a world saved in the middle of it goes on with it when it is opened, one opened after it does not see it twice, and a save holds no word of it. Its stars are the lone star of other nights, let fall every two seconds. The sky shows up to four fireballs at once. The white of the Skyspear's own strike is laid over the whole picture, as the red of a hurt is.
 
-The winter is by the clock as well: four days from the strike. Its frost is one number given to the block renderer, which draws the top of a block paler where the cell over it has the full light of the sky. So the world is not touched, a save is no bigger, and in spring the ground is as it was. Warmth is kept in a save as what has been lost of it, so an older save, which says nothing, is whole. Thin herds are the table's own numbers halved, and a bold hunter is one that is asked how bright a fire is where it stands, and not how bright the day.
+The winter is by the clock as well: four days from the strike. Its frost is one number given to the block renderer, which draws the top of a block paler where the cell over it has the full light of the sky. So the world is not touched, a save is no bigger, and in spring the ground is as it was. Warmth is kept in a save as what has been lost of it, so an older save, which says nothing, is whole. Thin herds are the table's own numbers halved, rounded up, and never fewer than go together, and a bold hunter is one that is asked how bright a fire is where it stands, and not how bright the day.
 
 ![A jungle of tree ferns under tall trees, with flowers](docs/jungle.png)
 
@@ -424,7 +439,7 @@ afplay internal/assets/sound/step-wood.wav    # listen to one, on a Mac
 
 ## Pictures
 
-`internal/assets/img` holds the seven pictures the game uses: a strip of 150 tiles (the blocks', the cracks', and the pictures of the things that are not blocks: tools, blades, bars, food and the rest), the title, the mossback's six tiles, the bugler's seven, the nipper's four, the quickclaw's five, and the cave person's seven in each of sixteen looks. All are drawn by `cmd/genassets` from a fixed hash, so they come out the same every time:
+`internal/assets/img` holds the 25 pictures the game uses: a strip of 150 tiles (the blocks', the cracks', and the pictures of the things that are not blocks: tools, blades, bars, food and the rest), the title, the tiles of each of the 22 kinds of beast, and the cave person's seven in each of sixteen looks. All are drawn by `cmd/genassets` from a fixed hash, so they come out the same every time:
 
 ```
 make assets                                   # draw them again
@@ -456,40 +471,59 @@ Skyspear uses glonk v0.12.0, and oto v3.5.1 for sound.
 
 ## Not in yet
 
-- Flowing water, and shadows cast to the side by the sun: its light falls straight down.
+Each line is an open issue, to be built later.
+
+- Water that flows.
+- Lava that flows.
+- Shadows that lean with the sun: its light falls straight down.
 - Soft shadows from leaves and glass: only blocks that let no light through cast them.
 - Torches on walls: a torch stands on the ground, as a plant does.
-- Anything a tame mossback does for you but follow: carrying comes later.
-- Ash that falls and lies on the ground.
-- A rock of an eruption comes down only where the world is loaded, about 100 blocks round you: what you were too far off to see left nothing.
-- A use for crystal, for tusks and for amber.
-- Snow that falls and lies as blocks, and ice on the sea in the winter.
-- Clothes other than the cloak, and a place to wear them.
-- Riding a mossback, a cloudgrazer or the dread, a saddle, packs on a mount, telling a beast to stay, and tame beasts that breed. A galewing that climbs with you, or takes you from flat ground.
-- A raft, and fish to eat.
-- A star falls only where the world is loaded, about 100 blocks round you: there are no craters where you were not.
-- Lava that flows.
+- Fire that spreads.
+- A torch that goes out in water.
+- Ash that falls and lies on the ground after an eruption.
+- Snow that falls and lies as blocks.
+- Ice on the sea in the Long Winter.
+- Eruption rocks where the world is not loaded: a rock comes down only within about 100 blocks of you, so what you were too far off to see left nothing.
+- Star craters where the world is not loaded: a star falls only within about 100 blocks of you, so there are no craters where you were not.
 - A beast that digs or climbs out of a pit. The dread in one is let go when its time is up, as anywhere.
-- A giant's tail has no reach past its length: a thornback or a boulderback can be speared from beyond it at no risk.
-- A thrown thing that hits you, or that a beast throws: only the player throws.
-- Fire that spreads, a torch that goes out in water, and beasts that fear a fire as such: quickclaws keep out of its light.
-- The I screen needs a terminal about 25 rows tall in creative, and 21 rows tall and 90 columns wide in survival; a hearth needs 25 rows, and a clay pot 29.
-- A clay pot or a hearth does not open in creative, where every block is at hand.
-- A view that follows the mouse without a button held.
+- A giant's tail that reaches past its length: a thornback or a boulderback can be speared from beyond it at no risk.
+- Beasts that throw, and thrown things that hit you: only the player throws.
+- Beasts that fear a fire as such: quickclaws keep out of its light, and that is all.
+- A shieldbrow's charge that shakes the ground.
+- A tame mossback that carries things: it only follows.
+- Riding a mossback, a cloudgrazer or the dread.
+- A saddle, and packs on a mount.
+- Telling a beast to stay.
+- Tame beasts that breed.
+- A galewing that climbs with you, or takes you from flat ground.
+- A galewing that flies to you when it takes you: it is put over you at once.
+- A rider's legs that show on a broad back.
+- A use for crystal, tusks and amber other than trade: camps want them, and nothing is made of them.
+- Clothes other than the cloak, and a place to wear them.
+- A raft, and fish to eat.
 - A view of your body from the front, and its own way of standing when it swims or flies.
-- Hiding from anything when you crouch: nothing looks for you yet.
+- A smaller body when you crouch: it is drawn lower, but takes as much room as when you stand.
+- A view that follows the mouse without a button held.
+- The I screen in a small terminal: it needs about 25 rows in creative, and 21 rows and 90 columns in survival; a hearth needs 25 rows, and a clay pot 29.
+- A clay pot or a hearth that opens in creative, where every block is at hand.
+- Renaming a world, or making a copy of one.
+- Sounds that echo in a cave or are muffled behind a wall.
+- A painting bigger than one face.
+- A way to wash or scrape a painting off, other than breaking its block.
+- Two colors in one painting, or paints mixed.
+- Paint on wood, hide or anything but rock.
 - A painting's card that grows with what you have done to the beast.
-- A painting bigger than one face, of two colors, or on anything but rock; and a way to wash one off other than breaking its block.
 - Beasts that hunt, hurt or kill people: beasts let people be, even the guards who fight them.
 - Camps that move, grow, fight each other or raid you.
 - A person who says more than one picture at a time.
 - People who sleep in beds or huts, have children, or build.
-- Paintings at the camps.
+- Hunting and fishing as jobs.
+- A flute you play yourself.
+- Paintings at the camps that teach you what they know.
 - Bushes that grow berries again: a bush you or a gatherer picks is gone.
 - People who find their way round what is in it: they steer as beasts do, and a guard who cannot reach a beast keeps trying.
-- A guard's spear that wears out, and a knapper who works obsidian or sky iron.
-- Sounds that echo in a cave or are muffled behind a wall.
-- Renaming a world, or making a copy of one.
+- A guard's spear that wears out.
+- A knapper who works obsidian or sky iron.
 
 ## License
 

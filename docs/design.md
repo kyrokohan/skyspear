@@ -200,51 +200,54 @@ A hearth must be fed or it goes out.
 
 ## The road
 
-Each milestone ends in a playable game.
+Each milestone ends in a playable game. Every one is built; the tags after each are its steps.
 
 **Act 1: the first night**
 
 0. **Turn the page.** Tag the block-builder as `v0.1.0`, put this design in the repo, and
-   rename to Skyspear.
-1. **The old land.** Ferns for grass, new trees, four lands, great skeletons.
-2. **The cave person.** The body, the view from behind, crouching.
+   rename to Skyspear. `v0.2.0`
+1. **The old land.** Ferns for grass, new trees, four lands, great skeletons. `v0.3.0`
+2. **The cave person.** The body, the view from behind, crouching. `v0.4.0`
 3. **Beasts.** The table; the mossback moved onto it and tamed by feeding; bugler herds,
-   quickclaws, nippers; eyes at night. The gloam goes.
+   quickclaws, nippers; eyes at night. The gloam goes. `v0.5.0` to `v0.7.0`
 4. **Flint and fire.** The new tools and weapons, the thrown spear, meat and hides, fire
-   found, carried and made, the hearth, pots.
+   found, carried and made, the hearth, pots. `v0.8.0` to `v0.10.0`
 
 After Act 1 the core game exists.
 
 **Act 2: the world's dangers**
 
 5. **Giants.** Shieldbrow, thornback, boulderback, cloudgrazer, the dread; the shaking
-   ground; pit traps; stampedes.
+   ground; pit traps; stampedes. `v0.11.0` to `v0.14.0`
 6. **The fire mountain.** Lava, obsidian, springs, geysers, lava tubes, smoke on the
-   horizon, eruptions.
+   horizon, eruptions. `v0.15.0` to `v0.18.0`
 7. **Falling stars.** Falls, craters, sky iron; then the Skyspear, the Great Fall and the
-   Long Winter, with warmth and furs.
+   Long Winter, with warmth and furs. `v0.19.0` to `v0.23.0`
 8. **More lands.** Coal swamp, mammoth steppe, tar pits, the sea and the sky, with
-   beasts that swim and fly.
+   beasts that swim and fly. `v0.24.0` to `v0.30.0`
 
 **Act 3: your people**
 
-9. **Eggs and riding.**
-10. **Cave painting.**
-11. **A tribe.**
-12. **Last polish.** Balance, the README, new pictures.
+9. **Eggs and riding.** `v0.31.0` to `v0.36.0`
+10. **Cave painting.** `v0.37.0` to `v0.40.0`
+11. **A tribe.** `v0.41.0` to `v0.46.0`
+12. **Last polish.** Balance, the README, new pictures. `v0.47.0` to `v0.49.0`
 
 **Why this order:** the first four give one whole night of the real game early, so a
 wrong turn is found before twelve milestones lean on it.
 
-## Open questions
+## Settled questions
 
-Each is settled when its milestone starts. The first choice named is the one leaned to.
+These were open when the design was written. Each was settled when its milestone began.
 
-- What the Great Fall leaves behind: winter, then spring, and the comet returns.
-- What happens when a tamed beast falls: it limps home and heals.
+- What the Great Fall leaves behind: four days of winter, then spring, and the comet
+  comes again every 24 days. Milestone 7.
+- What happens when a tamed beast falls: it limps home and heals, and is never lost.
+  Milestone 9.
 - How a new cave person looks, and whether the player chooses: sixteen looks; the seed
-  gives each person of a camp one, and the player picks their own with L.
+  gives each person of a camp one, and the player picks their own with L. Milestone 11.
 - How near a star may fall to what the player built: never within 24 blocks of the bed.
+  Milestone 7.
 
 ## Risks
 
