@@ -1,4 +1,5 @@
 /skyspear
 /genassets
+/dist
 *.test
 *.prof
