@@ -1,4 +1,4 @@
-.PHONY: run check assets bench
+.PHONY: run check mancheck assets bench
 
 # The race detector needs cgo. Where there is no C compiler, run `make check RACE=`.
 # With it the game's tests take minutes, and more on a CI runner: so a package gets 20
@@ -17,6 +17,13 @@ check:
 	@test -z "$$(gofmt -l .)" || (echo "gofmt needed:"; gofmt -l .; exit 1)
 	go vet ./...
 	go test -timeout 20m $(RACE) -run '$(RUN)' -skip '$(SKIP)' ./...
+
+# Fails on any warning or error from mandoc. Where mandoc is missing it says so and passes:
+# it is not part of check, which the release workflow runs before it installs mandoc. CI
+# installs it, so there the page is always checked.
+mancheck:
+	@if command -v mandoc >/dev/null; then mandoc -T lint -W warning man/skyspear.6; \
+	else echo "mandoc is not installed: the manual page was not checked"; fi
 
 # Makes the pictures and the sounds again. The output is the same bytes every run.
 assets:
