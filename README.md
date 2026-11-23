@@ -25,6 +25,8 @@ That works once usr.games answers for it, as the go command asks that site where
 
 Versions up to v0.49.1 install from where the game lived before: `go install github.com/kyrokohan/skyspear@v0.49.1`. The game as it was under its old name still installs, as `gocraft`: `go install github.com/kyrokohan/gocraft@v0.1.0`.
 
+The manual page is [`man/skyspear.6`](man/skyspear.6): `man ./man/skyspear.6` reads it from a clone.
+
 - **Use a terminal that reports key releases:** Ghostty, kitty, WezTerm, foot, iTerm2 or Alacritty. There you can walk and turn at once. In other terminals (Apple's Terminal, for one) only one key stays held at a time, which is playable but clumsy, and the game says so on screen. This is how glonk reads keys; see its README.
 - **A bigger window is a sharper picture.** Every cell is two pixels, one above the other, so 200 by 60 cells is a picture of 200 by 120 pixels.
 - **True color looks best.** Inside tmux or over ssh, `export COLORTERM=truecolor` if your terminal can show it.
