@@ -9,8 +9,8 @@ import (
 
 	"glonk.dev/engine"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // hush gives the game a new mixer, playing nothing and listening where the player is, so

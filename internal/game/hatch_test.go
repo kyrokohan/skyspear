@@ -7,8 +7,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/world"
 )
 
 // raised is a beast of a kind that is the player's, at x, z on the plain: young or grown.

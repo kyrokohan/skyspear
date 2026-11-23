@@ -9,7 +9,7 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // inSurvival is a game on the test floor played in survival, with nothing carried.

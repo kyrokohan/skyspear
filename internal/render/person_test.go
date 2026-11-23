@@ -7,8 +7,8 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/assets"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/assets"
+	"usr.games/skyspear/internal/world"
 )
 
 // backTo is a cave person standing with its back to the facing camera, at a depth.

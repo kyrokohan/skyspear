@@ -9,8 +9,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/world"
 )
 
 // The pot by the hearth on the test floor, 2 blocks from it, and the place for a

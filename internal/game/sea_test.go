@@ -7,8 +7,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/world"
 )
 
 // The sea of the tests: water on the plain from 0 to 30 along x and 0 to 50 along z,

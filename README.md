@@ -1,6 +1,6 @@
 # Skyspear
 
-[![ci](https://github.com/kyrokohan/skyspear/actions/workflows/ci.yml/badge.svg)](https://github.com/kyrokohan/skyspear/actions/workflows/ci.yml)
+[![ci](https://github.com/usrgames/skyspear/actions/workflows/ci.yml/badge.svg)](https://github.com/usrgames/skyspear/actions/workflows/ci.yml)
 
 A block-building game of a prehistoric lost world, in the terminal, built on [glonk](https://glonk.dev). You are a cave person among dinosaurs, fire mountains and falling stars, and you begin with nothing. Each night a comet grows among the stars, and on the twelfth it arrives. Make fire, hunt or hide, paint what you have met, and win the trust of a camp until its people come to live at your fire.
 
@@ -17,13 +17,13 @@ Play in survival, where you dig what you need, eat and stay alive, or in creativ
 ## Install and run
 
 ```
-go install github.com/kyrokohan/skyspear@latest
+go install usr.games/skyspear@latest
 skyspear
 ```
 
-Or from a clone of this repo, `go run .`. Requires Go 1.27.2 or newer. The pictures and the sounds are built into the program, so it runs from any folder.
+That works once usr.games answers for it, as the go command asks that site where the code is. Until then, build from a clone of this repo: `go run .`, or `go install .`. Requires Go 1.27.2 or newer. The pictures and the sounds are built into the program, so it runs from any folder.
 
-The game as it was under its old name still installs, as `gocraft`: `go install github.com/kyrokohan/gocraft@v0.1.0`.
+Versions up to v0.49.1 install from where the game lived before: `go install github.com/kyrokohan/skyspear@v0.49.1`. The game as it was under its old name still installs, as `gocraft`: `go install github.com/kyrokohan/gocraft@v0.1.0`.
 
 - **Use a terminal that reports key releases:** Ghostty, kitty, WezTerm, foot, iTerm2 or Alacritty. There you can walk and turn at once. In other terminals (Apple's Terminal, for one) only one key stays held at a time, which is playable but clumsy, and the game says so on screen. This is how glonk reads keys; see its README.
 - **A bigger window is a sharper picture.** Every cell is two pixels, one above the other, so 200 by 60 cells is a picture of 200 by 120 pixels.

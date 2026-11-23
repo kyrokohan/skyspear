@@ -8,9 +8,9 @@ import (
 
 	"glonk.dev/geometry"
 
-	"github.com/kyrokohan/skyspear/internal/render"
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/render"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/world"
 )
 
 // thirdDay is the days of play to the noon of the third day, when the dread is about.

@@ -11,8 +11,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/tile"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/tile"
 )
 
 func readPNG(t *testing.T, name string) *image.NRGBA {

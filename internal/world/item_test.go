@@ -3,7 +3,7 @@ package world
 import (
 	"testing"
 
-	"github.com/kyrokohan/skyspear/internal/tile"
+	"usr.games/skyspear/internal/tile"
 )
 
 func TestABlockIsTheItemOfItsNumber(t *testing.T) {

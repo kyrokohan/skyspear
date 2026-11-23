@@ -10,8 +10,8 @@ import (
 
 	"glonk.dev/bitmap"
 
-	"github.com/kyrokohan/skyspear/internal/sound"
-	"github.com/kyrokohan/skyspear/internal/tile"
+	"usr.games/skyspear/internal/sound"
+	"usr.games/skyspear/internal/tile"
 )
 
 //go:embed img/*.png sound/*.wav

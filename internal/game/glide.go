@@ -6,7 +6,7 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // A galewing of the player's, grown, takes the player when it steps off a height, and

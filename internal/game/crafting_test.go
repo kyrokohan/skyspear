@@ -5,7 +5,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // recipeFor returns the recipe of an item, if it can be made where the player stands.

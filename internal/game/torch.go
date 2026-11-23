@@ -3,7 +3,7 @@ package game
 import (
 	"math"
 
-	"github.com/kyrokohan/skyspear/internal/world"
+	"usr.games/skyspear/internal/world"
 )
 
 // torchTime is how many seconds a torch burns in the hand, in survival.

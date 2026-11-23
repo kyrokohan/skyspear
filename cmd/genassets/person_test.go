@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/kyrokohan/skyspear/internal/assets"
+	"usr.games/skyspear/internal/assets"
 )
 
 // apart is how far two colors are, as the sum of how far each of their parts is.
