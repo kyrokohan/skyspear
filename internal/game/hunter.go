@@ -17,6 +17,7 @@ const (
 	hunterLit  = 0.315 // the light it will not step into: a torch three blocks away, or the day
 	firstHunt  = 1.5   // the days since the world's first midnight before any hunts the player: the first night is quiet
 	dreadFrom  = 2.3   // and before the dread comes: the morning of the third day
+	waterHunt  = 1.75  // and before a hunter of the water, which keeps to no hour, hunts: the dusk of the second day
 	cowReach   = 16.0  // how near the dread a lesser hunter runs from it
 	fireCount  = 3     // how many fires burning together are a big fire
 	fireNear   = 4.0   // how near each other they burn to be together
