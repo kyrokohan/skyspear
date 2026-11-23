@@ -252,13 +252,12 @@ func (g *Game) drawNumbers(fb *engine.FrameBuffer, y int) {
 }
 
 // drawMenu draws the menu in a panel w cells wide with its top left corner at (x, y),
-// and returns the row under it. It keeps where the lines went, for the mouse.
+// and returns the row under it.
 func (g *Game) drawMenu(fb *engine.FrameBuffer, title string, x, y, w, extra int) int {
 	rows := min(len(g.menu.Items), menuMost)
 	h := rows + extra + 2
 	widget.Panel{Title: title, Style: hudFrame, Fill: hudFill}.Draw(fb, x, y, w, h)
 	g.menu.Draw(fb, x+2, y+1, w-4, rows)
-	g.menuX, g.menuY, g.menuW, g.menuRows = x+2, y+1, w-4, rows
 	return y + h
 }
 
