@@ -51,3 +51,15 @@ jobs:
       - name: go.mod and go.sum are tidy
         run: go mod tidy -diff
       - run: make check RACE=${{ matrix.race }} RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
+
+  # The one name the rule on main asks for, as in every repository of the studio: it
+  # passes only when every test job passed.
+  check:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.test.result }}
