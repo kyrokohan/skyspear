@@ -16,6 +16,10 @@ import (
 	"usr.games/skyspear/internal/sound"
 )
 
+// version is the release this program is: the release workflow sets it to the tag. Built
+// any other way, it is "dev".
+var version = "dev"
+
 func main() {
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, "skyspear:", err)
@@ -30,7 +34,13 @@ func run() error {
 	mouse := flag.Bool("mouse", true, "aim, break and place with the mouse; false leaves the pointer to the terminal, to select text")
 	shot := flag.String("shot", "", "draw one frame of play into this PNG file and quit; nothing is loaded or saved")
 	mute := flag.Bool("mute", false, "play with no sound, and leave the sound device alone")
+	showVersion := flag.Bool("version", false, "print the version and quit")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(version)
+		return nil
+	}
 
 	if *shot != "" {
 		g, err := game.New(game.Options{Seed: *seed})

@@ -375,6 +375,7 @@ The world is saved when you choose **Save and leave**, which goes back to the li
 | `-mouse=false` | leave the pointer to the terminal |
 | `-mute` | play with no sound, and leave the sound device alone |
 | `-shot file.png` | draw one frame of play into a PNG and quit, to look at it without a terminal. A letter is a mark in its color where it stands |
+| `-version` | print the version and quit |
 
 ## In a web page
 
