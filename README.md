@@ -16,12 +16,11 @@ Play in survival, where you dig what you need, eat and stay alive, or in creativ
 
 ## Install and run
 
-```
-go install usr.games/skyspear@latest
-skyspear
-```
+**From a release.** Take the archive for your system from [the latest release](https://github.com/usrgames/skyspear/releases/latest): `skyspear_darwin_arm64.tar.gz` for a Mac with Apple silicon, `_darwin_amd64` for an older Mac, `_linux_amd64` or `_linux_arm64` for Linux. Take `manifest.json` and `manifest.json.sig` with it, and check them as [KEYS.md](https://github.com/usrgames/usr.games/blob/main/KEYS.md#check-a-release-by-hand) says. Then unpack it and run `./skyspear`. The archive also holds the manual page and the licenses of what the game is built from.
 
-That works once usr.games answers for it, as the go command asks that site where the code is. Until then, build from a clone of this repo: `go run .`, or `go install .`. Requires Go 1.27.2 or newer. The pictures and the sounds are built into the program, so it runs from any folder.
+**With tty1,** the studio's launcher: `tty1 install skyspear`. That, and `go install usr.games/skyspear@latest`, work once usr.games answers, as both ask that site.
+
+**From a clone of this repo:** `go run .`, or `go install .`. Requires Go 1.27.2 or newer. The pictures and the sounds are built into the program, so it runs from any folder.
 
 Versions up to v0.49.1 install from where the game lived before: `go install github.com/kyrokohan/skyspear@v0.49.1`. The game as it was under its old name still installs, as `gocraft`: `go install github.com/kyrokohan/gocraft@v0.1.0`.
 

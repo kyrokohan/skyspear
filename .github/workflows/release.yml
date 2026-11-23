@@ -1,0 +1,35 @@
+name: release
+
+# Pushing a tag vX.Y.Z makes a signed release, through the workflow every usr.games
+# repository shares: the archives for macOS and Linux, the build for a web page, the
+# manual page as HTML, and the signed manifest. RELEASES.md in usrgames/.github says how.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: "Try the whole release with keys made for the run. Nothing is published."
+        type: boolean
+        default: false
+      again:
+        description: "Run on a tag: sign that release again, under the current certificate."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: usrgames/.github/.github/workflows/release.yml@4c0b30bab1c73ab727d2e273a0b2c506479df02a
+    permissions:
+      contents: write
+    with:
+      name: skyspear
+      page: true
+      man: man/skyspear.6
+      rehearsal: ${{ inputs.rehearsal || false }}
+      again: ${{ inputs.again || false }}
+    secrets:
+      RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
