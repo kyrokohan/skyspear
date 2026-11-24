@@ -43,6 +43,20 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # Its own cache is keyed on go.sum alone, so it was saved once and never again.
+          cache: false
+      # Go's build cache, its test results among them, and its modules, from the newest run of
+      # this part on main, or else of any part: what did not change is not built or tested again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/Library/Caches/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ matrix.part || 'all' }}-${{ github.sha }}
+          restore-keys: |
+            go-${{ runner.os }}-${{ matrix.part || 'all' }}-
+            go-${{ runner.os }}-
       - name: go.mod and go.sum are tidy
         run: go mod tidy -diff
       - if: ${{ github.event_name == 'pull_request' }}
@@ -55,6 +69,15 @@ jobs:
         run: make racequeue RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
       - if: ${{ github.event_name != 'pull_request' && runner.os == 'macOS' }}
         run: make check
+      # Saved from main only: a pull request may read main's caches, never another pull request's.
+      - if: ${{ github.event_name == 'push' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/Library/Caches/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ matrix.part || 'all' }}-${{ github.sha }}
 
   # The manual page. mandoc does not come with the Ubuntu runner; installed, it makes
   # mancheck really check.
