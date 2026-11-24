@@ -6,6 +6,15 @@ import (
 	"testing"
 )
 
+// seeds is how many worlds a test that checks each world on its own makes: all of them, or a
+// few under -short, as a pull request runs it. The first seeds are the same either way.
+func seeds(all, short int64) int64 {
+	if testing.Short() {
+		return short
+	}
+	return all
+}
+
 // made returns the chunk a generator makes at a place.
 func made(gen Generator, cx, cz int) []Block {
 	blocks := make([]Block, chunkBlocks)
@@ -310,7 +319,7 @@ func TestHorsetailsStandAtTheWatersEdgeAndIceLiesOnColdWater(t *testing.T) {
 }
 
 func TestSpawnStandsOnDryGroundWithRoomAbove(t *testing.T) {
-	for seed := int64(1); seed <= 5; seed++ {
+	for seed := int64(1); seed <= seeds(5, 2); seed++ {
 		w := Generate(seed)
 
 		p := w.Spawn()
@@ -654,7 +663,7 @@ func TestNoTreeReachesFartherThanChunksLookForIt(t *testing.T) {
 
 // A new player should see the world, and not the trunk or the bone it stands beside.
 func TestSpawnStandsClearOfWhatIsRoundIt(t *testing.T) {
-	for seed := int64(1); seed <= 12; seed++ {
+	for seed := int64(1); seed <= seeds(12, 3); seed++ {
 		w := Generate(seed)
 		p := w.Spawn()
 		x, y, z := int(math.Floor(p.X)), int(p.Y), int(math.Floor(p.Z))
