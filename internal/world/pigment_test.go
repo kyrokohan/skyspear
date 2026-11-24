@@ -31,7 +31,7 @@ func pigments(w *World, x0, z0 int, seed uint32) (ochre, outside, chalk, flint i
 }
 
 func TestOchreLiesInTheBadlandsAndChalkWithFlintInItUnderTheLand(t *testing.T) {
-	for seed := int64(1); seed <= 10; seed++ {
+	for seed := int64(1); seed <= seeds(10, 3); seed++ {
 		w, x, z := loadedAt(t, seed, Badlands)
 		ochre, outside, chalk, flint := pigments(w, x, z, uint32(seed))
 		if ochre < 20 || outside > 0 {

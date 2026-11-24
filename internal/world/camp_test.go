@@ -37,7 +37,7 @@ func blockIn(chunks map[[2]int][]Block, x, y, z int) Block {
 }
 
 func TestEveryWorldHasACampWithinAWalkOfWhereItBegins(t *testing.T) {
-	for seed := int64(1); seed <= 10; seed++ {
+	for seed := int64(1); seed <= seeds(10, 3); seed++ {
 		fire := firstFire(t, seed)
 		if b := BiomeAt(seed, fire.X, fire.Z); !grassLand(b) {
 			t.Errorf("seed %d: the first camp, at %+v, is in country %d", seed, fire, b)
@@ -100,7 +100,7 @@ func TestACampLiesInsideItsSquareInGrassLandAndNotNearTheFirst(t *testing.T) {
 }
 
 func TestNothingGrowsOrLiesInACampButItsFireAndHuts(t *testing.T) {
-	for seed := int64(1); seed <= 4; seed++ {
+	for seed := int64(1); seed <= seeds(4, 2); seed++ {
 		fire := firstFire(t, seed)
 		chunks := around(seed, fire)
 		s := uint32(seed) ^ uint32(seed>>32)
@@ -132,7 +132,7 @@ func TestAWorldNotMadeFromASeedHasNoCamps(t *testing.T) {
 }
 
 func TestTheGroundRoundACampsFireIsLevel(t *testing.T) {
-	for seed := int64(1); seed <= 10; seed++ {
+	for seed := int64(1); seed <= seeds(10, 3); seed++ {
 		fire := firstFire(t, seed)
 		chunks := around(seed, fire)
 		for z := fire.Z - yardReach; z <= fire.Z+yardReach; z++ {

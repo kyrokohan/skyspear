@@ -463,7 +463,7 @@ func TestTheSpringsAndTheTubeAreTheSameWhicheverChunkIsMadeFirst(t *testing.T) {
 }
 
 func TestAFireMountainEruptsEveryFourToSevenDaysByTheSeed(t *testing.T) {
-	for seed := int64(1); seed <= 8; seed++ {
+	for seed := int64(1); seed <= seeds(8, 3); seed++ {
 		w := Generate(seed)
 		crater, _, _ := w.Mountain(0, 0)
 		x, z := float64(crater.X), float64(crater.Z)

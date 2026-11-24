@@ -3,7 +3,7 @@ package world
 import "testing"
 
 func TestAStarFallsNearThePlayerAboutOneNightInThreeByTheSeed(t *testing.T) {
-	for seed := int64(1); seed <= 6; seed++ {
+	for seed := int64(1); seed <= seeds(6, 2); seed++ {
 		w := Generate(seed)
 		falls := 0
 		for night := 1; night <= 600; night++ {
