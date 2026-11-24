@@ -23,8 +23,9 @@ jobs:
   # Whether the change touches anything but docs. One that does not runs none of the jobs
   # below, and check passes for it: a workflow left out by a paths filter would report
   # nothing, and the pull request could not be merged.
+  # It and check run on GitHub's smallest runner, a few seconds each, and never on a rented one.
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     outputs:
       code: ${{ steps.files.outputs.code }}
@@ -57,16 +58,20 @@ jobs:
   # No macOS job (Kyro, 2026-11-23): its minutes cost ten times Linux's, about $95 a month at
   # the pace of the week before, more than the rest of CI. The release workflow still tries
   # each release on a Mac, as a player's machine would, before it publishes it.
+  #
+  # The job marked extras also checks the manual page and builds for a web page, so that a
+  # private repository is not billed a whole minute for each of those apart. With CI_RUNNER
+  # set, it runs on the company's runner (KOHANTIC/Runner/RUNNER.md), where nothing may use sudo.
   test:
-    name: test (${{ matrix.os }}${{ matrix.part && format(', {0}', matrix.part) || '' }})
+    name: test (${{ matrix.part }})
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","part":"quick"}]' || '[{"os":"ubuntu-latest","part":"A and B","run":"^Test[AB]"},{"os":"ubuntu-latest","part":"the rest","skip":"^Test[AB]"}]') }}
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"part":"quick","extras":true}]' || '[{"part":"A and B","run":"^Test[AB]","extras":true},{"part":"the rest","skip":"^Test[AB]"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -97,6 +102,15 @@ jobs:
         run: make vet
       - if: ${{ github.event_name != 'pull_request' }}
         run: make racequeue RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
+      # mandoc does not come with GitHub's Ubuntu runner; installed, it makes mancheck really check.
+      - name: the tool that checks the manual page
+        if: ${{ matrix.extras }}
+        run: command -v mandoc > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mandoc; }
+      - if: ${{ matrix.extras }}
+        run: make mancheck
+      # The build for a web page, as the release workflow makes it, under its 20 MB.
+      - if: ${{ matrix.extras }}
+        run: make page
       # Saved from main only: a pull request may read main's caches, never another pull request's.
       - if: ${{ github.event_name == 'push' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -106,54 +120,20 @@ jobs:
             ~/go/pkg/mod
           key: go-${{ runner.os }}-${{ matrix.part || 'all' }}-${{ github.sha }}
 
-  # The manual page. mandoc does not come with the Ubuntu runner; installed, it makes
-  # mancheck really check.
-  man:
-    needs: changes
-    if: ${{ needs.changes.outputs.code == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: the tool that checks the manual page
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mandoc
-      - run: make mancheck
-
-  # The build for a web page, as the release workflow makes it, under its 20 MB.
-  page:
-    needs: changes
-    if: ${{ needs.changes.outputs.code == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: go.mod
-      - run: make page
-
   # The one name the rule on main asks for, as in every repository of the studio: it
-  # passes only when every job above passed, or was skipped for a change to docs alone.
+  # passes only when the tests passed, or were skipped for a change to docs alone.
   check:
-    needs: [changes, test, man, page]
+    needs: [changes, test]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - run: |
-          for result in "$TEST" "$MAN" "$PAGE"; do
-            case "$result" in
-              success) ;;
-              skipped) [ "$CODE" = false ] || { echo "a job was skipped, though the change is not to docs alone" >&2; exit 1; } ;;
-              *) echo "a job ended: $result" >&2; exit 1 ;;
-            esac
-          done
+          case "$TEST" in
+            success) ;;
+            skipped) [ "$CODE" = false ] || { echo "the tests were skipped, though the change is not to docs alone" >&2; exit 1; } ;;
+            *) echo "the tests ended: $TEST" >&2; exit 1 ;;
+          esac
         env:
           CODE: ${{ needs.changes.outputs.code }}
           TEST: ${{ needs.test.result }}
-          MAN: ${{ needs.man.result }}
-          PAGE: ${{ needs.page.result }}
