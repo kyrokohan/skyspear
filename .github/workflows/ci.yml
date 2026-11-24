@@ -22,8 +22,8 @@ jobs:
   # runs on Linux only: it makes the tests take many times as long, and a race in this
   # program does not depend on the system it runs on. On Linux the tests are shared out
   # between two machines by their names, about half the time on each. The game's tests,
-  # which run one after another, set how long each machine takes, and those from A to E
-  # take about as long as the rest.
+  # which run one after another, set how long each machine takes, and those that begin
+  # with A or B take about as long as the rest: nearly half of them begin "TestA".
   test:
     name: test (${{ matrix.os }}${{ matrix.part && format(', {0}', matrix.part) || '' }})
     runs-on: ${{ matrix.os }}
@@ -34,12 +34,12 @@ jobs:
         include:
           - os: ubuntu-latest
             race: -race
-            part: A to E
-            run: ^Test[A-E]
+            part: A and B
+            run: ^Test[AB]
           - os: ubuntu-latest
             race: -race
             part: the rest
-            skip: ^Test[A-E]
+            skip: ^Test[AB]
           - os: macos-latest
             race: ""
     steps:
