@@ -2,7 +2,8 @@ name: release
 
 # Pushing a tag vX.Y.Z makes a signed release, through the workflow every usr.games
 # repository shares: the archives for macOS and Linux, the build for a web page, the
-# manual page as HTML, and the signed manifest. RELEASES.md in usrgames/.github says how.
+# manual page as HTML, the recording for the game's page on the site (make media), and
+# the signed manifest. RELEASES.md in usrgames/.github says how.
 on:
   push:
     tags: ["v*"]
@@ -22,13 +23,14 @@ permissions:
 
 jobs:
   release:
-    uses: usrgames/.github/.github/workflows/release.yml@4c0b30bab1c73ab727d2e273a0b2c506479df02a
+    uses: usrgames/.github/.github/workflows/release.yml@2ab4ff7bbc776aa425b7710041b8a033fa93fd98
     permissions:
       contents: write
     with:
       name: skyspear
       page: true
       man: man/skyspear.6
+      media: media
       rehearsal: ${{ inputs.rehearsal || false }}
       again: ${{ inputs.again || false }}
     secrets:
