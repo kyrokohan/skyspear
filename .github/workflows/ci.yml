@@ -21,8 +21,9 @@ jobs:
   # Tidy modules, formatting, vet and the tests, on Linux and macOS. The race detector
   # runs on Linux only: it makes the tests take many times as long, and a race in this
   # program does not depend on the system it runs on. On Linux the tests are shared out
-  # between two machines by their names, about half the time on each: the game's tests
-  # from A to I take about as long as all the rest, which also runs the recording's test.
+  # between two machines by their names, about half the time on each. The game's tests,
+  # which run one after another, set how long each machine takes, and those from A to E
+  # take about as long as the rest.
   test:
     name: test (${{ matrix.os }}${{ matrix.part && format(', {0}', matrix.part) || '' }})
     runs-on: ${{ matrix.os }}
@@ -33,12 +34,12 @@ jobs:
         include:
           - os: ubuntu-latest
             race: -race
-            part: A to I
-            run: ^Test[A-I]
+            part: A to E
+            run: ^Test[A-E]
           - os: ubuntu-latest
             race: -race
             part: the rest
-            skip: ^Test[A-I]
+            skip: ^Test[A-E]
           - os: macos-latest
             race: ""
     steps:
