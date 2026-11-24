@@ -1,4 +1,4 @@
-.PHONY: run check mancheck page media assets bench
+.PHONY: run check racequeue mancheck page media assets bench
 
 # The race detector is off unless asked for, with `make check RACE=-race`: with it the
 # game's tests take minutes, more than the release's build job, which runs `make check`,
@@ -18,6 +18,12 @@ check:
 	@test -z "$$(gofmt -l .)" || (echo "gofmt needed:"; gofmt -l .; exit 1)
 	go vet ./...
 	go test -timeout 20m $(RACE) -run '$(RUN)' -skip '$(SKIP)' ./...
+
+# The tests under the race detector, each in a process of its own and as many at once as there
+# are CPUs, which go test alone runs one after another: what CI runs on main, a half on each of
+# two machines by RUN and SKIP. scripts/racetest.sh says how.
+racequeue:
+	RUN='$(RUN)' SKIP='$(SKIP)' sh scripts/racetest.sh
 
 # Fails on any warning or error from mandoc. Where mandoc is missing it says so and passes:
 # it is not part of check, which the release workflow runs before it installs mandoc. CI
