@@ -468,7 +468,7 @@ make page     # the game for a web page, into dist
 make media    # the recording for the game's page on the site, into dist/media
 ```
 
-The race detector needs cgo. CI runs the tests with it on Linux. [CONTRIBUTING](CONTRIBUTING.md) says how issues and pull requests are made.
+The race detector needs cgo. CI runs every test with it on Linux for each push to `main`, and on a pull request only on the code that runs goroutines. [CONTRIBUTING](CONTRIBUTING.md) says how issues and pull requests are made.
 
 | Package | Purpose |
 |---|---|

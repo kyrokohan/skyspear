@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,12 +19,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Tidy modules, formatting, vet and the tests, on Linux and macOS. The race detector
-  # runs on Linux only: it makes the tests take many times as long, and a race in this
-  # program does not depend on the system it runs on. On Linux the tests are shared out
-  # between two machines by their names, about half the time on each. The game's tests,
-  # which run one after another, set how long each machine takes, and those that begin
-  # with A or B take about as long as the rest: nearly half of them begin "TestA".
+  # Tidy modules, formatting, vet and the tests, on Linux and macOS. The race detector makes
+  # the tests take about ten times as long, and finds a race only where goroutines run, which
+  # does not depend on the system: it runs on Linux only.
+  #
+  # A pull request runs the quick tests: every test without the race detector and with
+  # -short, and with it only make racecheck, the code that runs goroutines. Every push to
+  # main, and a run by hand, runs every test with it (Kyro, 2026-11-23), shared out between
+  # two machines by their names through make racequeue, which keeps every CPU busy; those that
+  # begin with A or B take about as long as the rest.
   test:
     name: test (${{ matrix.os }}${{ matrix.part && format(', {0}', matrix.part) || '' }})
     runs-on: ${{ matrix.os }}
@@ -31,17 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            race: -race
-            part: A and B
-            run: ^Test[AB]
-          - os: ubuntu-latest
-            race: -race
-            part: the rest
-            skip: ^Test[AB]
-          - os: macos-latest
-            race: ""
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","part":"quick"},{"os":"macos-latest","part":"quick"}]' || '[{"os":"ubuntu-latest","part":"A and B","run":"^Test[AB]"},{"os":"ubuntu-latest","part":"the rest","skip":"^Test[AB]"},{"os":"macos-latest"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,7 +45,16 @@ jobs:
           go-version-file: go.mod
       - name: go.mod and go.sum are tidy
         run: go mod tidy -diff
-      - run: make check RACE=${{ matrix.race }} RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
+      - if: ${{ github.event_name == 'pull_request' }}
+        run: make check TESTFLAGS=-short
+      - if: ${{ github.event_name == 'pull_request' && runner.os == 'Linux' }}
+        run: make racecheck TESTFLAGS=-short
+      - if: ${{ github.event_name != 'pull_request' && runner.os == 'Linux' }}
+        run: make vet
+      - if: ${{ github.event_name != 'pull_request' && runner.os == 'Linux' }}
+        run: make racequeue RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
+      - if: ${{ github.event_name != 'pull_request' && runner.os == 'macOS' }}
+        run: make check
 
   # The manual page. mandoc does not come with the Ubuntu runner; installed, it makes
   # mancheck really check.

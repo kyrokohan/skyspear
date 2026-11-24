@@ -1,4 +1,4 @@
-.PHONY: run check racequeue mancheck page media assets bench
+.PHONY: run vet check racecheck racequeue mancheck page media assets bench
 
 # The race detector is off unless asked for, with `make check RACE=-race`: with it the
 # game's tests take minutes, more than the release's build job, which runs `make check`,
@@ -14,10 +14,24 @@ SKIP ?=
 run:
 	go run . $(ARGS)
 
-check:
+# -short, as a pull request runs it, makes fewer worlds in the tests that check each on its own.
+TESTFLAGS ?=
+
+vet:
 	@test -z "$$(gofmt -l .)" || (echo "gofmt needed:"; gofmt -l .; exit 1)
 	go vet ./...
-	go test -timeout 20m $(RACE) -run '$(RUN)' -skip '$(SKIP)' ./...
+
+check: vet
+	go test -timeout 20m $(RACE) $(TESTFLAGS) -run '$(RUN)' -skip '$(SKIP)' ./...
+
+# The race detector finds a race only where goroutines run: the sound's mixer, and the tests
+# that run a whole game through glonk's engine, which reads its input on a goroutine, and which
+# have Headless in their names. A pull request runs the other tests without it and these with
+# it; main runs every test with it, through racequeue. Code that starts goroutines joins this
+# list, and a test that runs the engine says Headless in its name.
+racecheck:
+	go test -race $(TESTFLAGS) ./internal/sound
+	go test -race $(TESTFLAGS) -run Headless ./internal/game
 
 # The tests under the race detector, each in a process of its own and as many at once as there
 # are CPUs, which go test alone runs one after another: what CI runs on main, a half on each of

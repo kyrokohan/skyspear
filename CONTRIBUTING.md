@@ -5,9 +5,13 @@
 ```
 make run                # play it in this terminal; ARGS="-seed 7" passes flags
 make check              # formatting, vet and the tests
-make check RACE=-race   # the same with the race detector, as CI runs it on Linux (needs cgo)
+make check RACE=-race   # the same with the race detector (needs cgo)
+make racequeue          # every test with the race detector, one per CPU at a time, as main runs them
+make racecheck          # the race detector on the code that runs goroutines only, as a pull request runs it
 make mancheck           # the manual page, where mandoc is installed
 ```
+
+A pull request runs `make check TESTFLAGS=-short`, which makes fewer worlds where a test checks each on its own, and `make racecheck`. Every push to `main` runs `make racequeue`, shared out between two machines, and `make check` on macOS.
 
 `make assets` draws the pictures and makes the sounds again. A test fails if the ones in the repo are not what it makes, so run it after changing `cmd/genassets` and commit what it writes.
 
