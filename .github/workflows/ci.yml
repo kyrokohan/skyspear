@@ -46,15 +46,17 @@ jobs:
           echo "the change touches more than docs: $code"
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
-  # Tidy modules, formatting, vet and the tests, on Linux and macOS. The race detector makes
-  # the tests take about ten times as long, and finds a race only where goroutines run, which
-  # does not depend on the system: it runs on Linux only.
+  # Tidy modules, formatting, vet and the tests, on Linux. The race detector makes the tests
+  # take about ten times as long, and finds a race only where goroutines run.
   #
   # A pull request runs the quick tests: every test without the race detector and with
   # -short, and with it only make racecheck, the code that runs goroutines. Every push to
   # main, and a run by hand, runs every test with it (Kyro, 2026-11-23), shared out between
-  # two machines by their names through make racequeue, which keeps every CPU busy; those that
-  # begin with A or B take about as long as the rest.
+  # two machines by their names through make racequeue, which keeps every CPU busy.
+  #
+  # No macOS job (Kyro, 2026-11-23): its minutes cost ten times Linux's, about $95 a month at
+  # the pace of the week before, more than the rest of CI. The release workflow still tries
+  # each release on a Mac, as a player's machine would, before it publishes it.
   test:
     name: test (${{ matrix.os }}${{ matrix.part && format(', {0}', matrix.part) || '' }})
     needs: changes
@@ -64,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","part":"quick"},{"os":"macos-latest","part":"quick"}]' || '[{"os":"ubuntu-latest","part":"A and B","run":"^Test[AB]"},{"os":"ubuntu-latest","part":"the rest","skip":"^Test[AB]"},{"os":"macos-latest"}]') }}
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","part":"quick"}]' || '[{"os":"ubuntu-latest","part":"A and B","run":"^Test[AB]"},{"os":"ubuntu-latest","part":"the rest","skip":"^Test[AB]"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,7 +82,6 @@ jobs:
         with:
           path: |
             ~/.cache/go-build
-            ~/Library/Caches/go-build
             ~/go/pkg/mod
           key: go-${{ runner.os }}-${{ matrix.part || 'all' }}-${{ github.sha }}
           restore-keys: |
@@ -90,21 +91,18 @@ jobs:
         run: go mod tidy -diff
       - if: ${{ github.event_name == 'pull_request' }}
         run: make check TESTFLAGS=-short
-      - if: ${{ github.event_name == 'pull_request' && runner.os == 'Linux' }}
+      - if: ${{ github.event_name == 'pull_request' }}
         run: make racecheck TESTFLAGS=-short
-      - if: ${{ github.event_name != 'pull_request' && runner.os == 'Linux' }}
+      - if: ${{ github.event_name != 'pull_request' }}
         run: make vet
-      - if: ${{ github.event_name != 'pull_request' && runner.os == 'Linux' }}
+      - if: ${{ github.event_name != 'pull_request' }}
         run: make racequeue RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
-      - if: ${{ github.event_name != 'pull_request' && runner.os == 'macOS' }}
-        run: make check
       # Saved from main only: a pull request may read main's caches, never another pull request's.
       - if: ${{ github.event_name == 'push' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
-            ~/Library/Caches/go-build
             ~/go/pkg/mod
           key: go-${{ runner.os }}-${{ matrix.part || 'all' }}-${{ github.sha }}
 
