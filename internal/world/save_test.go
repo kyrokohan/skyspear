@@ -2,6 +2,7 @@ package world
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -112,6 +113,45 @@ func TestASavedWorldComesBackAsItWas(t *testing.T) {
 	// A ray stops at the height, so it must not be under the highest block.
 	if got.Height() < 102 {
 		t.Errorf("the world came back %d high, with a block at layer 101", got.Height())
+	}
+}
+
+// v1World is a world as v1.0.0 saved it: the played world, with every other thing a save
+// holds set too. It stands for the worlds players made with v1.0.0, and is never made again.
+const v1World = "testdata/v1.0.0"
+
+func TestAWorldSavedByV1OpensAsItWas(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS(v1World)); err != nil {
+		t.Fatal(err)
+	}
+	w, m, err := Open(dir)
+	if err != nil {
+		t.Fatalf("a world v1.0.0 saved does not open: %v. A change to the save must move such a world forward as it is read, not refuse it", err)
+	}
+
+	// All it says beside its blocks comes back: written out again, it is the file it was.
+	// A field renamed or dropped would lose what an old save holds.
+	want, err := os.ReadFile(filepath.Join(v1World, metaName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got = append(got, '\n'); !bytes.Equal(got, want) {
+		t.Errorf("a world v1.0.0 saved reads as\n%s\nwhich is not what it holds:\n%s", got, want)
+	}
+
+	// And its blocks come back as the same blocks, round the player and far away.
+	if w.At(705, 102, 3) != Sand {
+		t.Errorf("the sand by the player is %v", w.At(705, 102, 3))
+	}
+	w.Follow(10, 10)
+	w.LoadAll()
+	if w.At(10, 100, 10) != Brick || w.At(11, 100, 10) != Glass || w.At(-20, 101, 7) != Planks {
+		t.Errorf("what was built at the start came back as %v, %v and %v", w.At(10, 100, 10), w.At(11, 100, 10), w.At(-20, 101, 7))
 	}
 }
 
