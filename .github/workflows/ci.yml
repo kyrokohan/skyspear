@@ -52,8 +52,8 @@ jobs:
   #
   # A pull request runs the quick tests: every test without the race detector and with
   # -short, and with it only make racecheck, the code that runs goroutines. Every push to
-  # main, and a run by hand, runs every test with it (Kyro, 2026-11-23), shared out between
-  # two machines by their names through make racequeue, which keeps every CPU busy.
+  # main, and a run by hand, runs every test with it (Kyro, 2026-11-23), shared out by turns
+  # between two machines through make racequeue, which keeps every CPU busy.
   #
   # No macOS job (Kyro, 2026-11-23): its minutes cost ten times Linux's, about $95 a month at
   # the pace of the week before, more than the rest of CI. The release workflow still tries
@@ -71,7 +71,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"part":"quick","extras":true}]' || '[{"part":"A and B","run":"^Test[AB]","extras":true},{"part":"the rest","skip":"^Test[AB]"}]') }}
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"part":"quick","extras":true}]' || '[{"part":"1 of 2","shard":"1/2","extras":true},{"part":"2 of 2","shard":"2/2"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,7 +101,7 @@ jobs:
       - if: ${{ github.event_name != 'pull_request' }}
         run: make vet
       - if: ${{ github.event_name != 'pull_request' }}
-        run: make racequeue RUN='${{ matrix.run }}' SKIP='${{ matrix.skip }}'
+        run: make racequeue SHARD='${{ matrix.shard }}'
       # mandoc does not come with GitHub's Ubuntu runner; installed, it makes mancheck really check.
       - name: the tool that checks the manual page
         if: ${{ matrix.extras }}
