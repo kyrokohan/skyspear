@@ -22,7 +22,7 @@ import (
 
 // Meta is what a saved world holds beside its blocks.
 type Meta struct {
-	// Version is the layout of the save. This game writes and reads 2.
+	// Version is the layout of the save: saveVersion.
 	Version int `json:"version"`
 
 	// Seed is the number the terrain is made from.
@@ -369,6 +369,9 @@ func (m Meta) check() string {
 }
 
 const (
+	// saveVersion is the layout this game writes. v1.0.0 wrote 3, and players keep their
+	// worlds from then on: a change that needs 4 moves a world of 3 forward as it is read,
+	// and never refuses it. TestAWorldSavedByV1OpensAsItWas holds that.
 	saveVersion = 3
 	metaName    = "world.json"
 	chunkFolder = "chunks"

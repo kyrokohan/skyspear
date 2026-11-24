@@ -1,0 +1,255 @@
+{
+  "version": 3,
+  "seed": 3,
+  "pos": {
+    "X": 702.25,
+    "Y": 90,
+    "Z": 1.5
+  },
+  "yaw": 1.5,
+  "pitch": -0.25,
+  "flying": true,
+  "slot": 7,
+  "days": 9.8,
+  "mode": "survival",
+  "items": [
+    {
+      "item": 2,
+      "count": 12
+    },
+    {
+      "item": 0,
+      "count": 0
+    },
+    {
+      "item": 256,
+      "count": 3
+    },
+    {
+      "item": 267,
+      "count": 1,
+      "wear": 7
+    }
+  ],
+  "health": 15,
+  "food": 11.5,
+  "air": 4,
+  "drops": [
+    {
+      "item": 16,
+      "count": 1,
+      "pos": {
+        "X": 703.5,
+        "Y": 91,
+        "Z": 2.5
+      },
+      "age": 12
+    }
+  ],
+  "beasts": [
+    {
+      "kind": "bugler",
+      "pos": {
+        "X": 699.5,
+        "Y": 89,
+        "Z": 6.5
+      },
+      "yaw": 2.25,
+      "young": true,
+      "herd": 2,
+      "health": 18.5,
+      "fed": 3,
+      "tame": true,
+      "age": 600.5,
+      "fedFor": 120,
+      "mealDay": 9,
+      "mealsToday": 2
+    },
+    {
+      "kind": "shieldbrow",
+      "pos": {
+        "X": 702.5,
+        "Y": 90,
+        "Z": 1.5
+      },
+      "yaw": -0.5,
+      "health": 40,
+      "fed": 6,
+      "tame": true,
+      "limping": true,
+      "mendAt": 10.5,
+      "ridden": true
+    },
+    {
+      "kind": "mossback",
+      "pos": {
+        "X": 712.5,
+        "Y": 88,
+        "Z": 8.5
+      },
+      "yaw": 1,
+      "regrow": 60
+    }
+  ],
+  "mossbacks": [
+    {
+      "pos": {
+        "X": 710.5,
+        "Y": 88,
+        "Z": 4.5
+      },
+      "yaw": 0.5,
+      "regrow": 120
+    },
+    {
+      "pos": {
+        "X": 690.5,
+        "Y": 89,
+        "Z": -3.5
+      },
+      "yaw": -2
+    }
+  ],
+  "crates": [
+    {
+      "x": 705,
+      "y": 102,
+      "z": 4,
+      "items": [
+        {
+          "item": 0,
+          "count": 0
+        },
+        {
+          "item": 258,
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "kilns": [
+    {
+      "x": 706,
+      "y": 102,
+      "z": 3,
+      "in": {
+        "item": 19,
+        "count": 2
+      },
+      "fuel": {
+        "item": 258,
+        "count": 1
+      },
+      "out": {
+        "item": 260,
+        "count": 4
+      },
+      "burn": 20.5,
+      "burns": 48,
+      "cooked": 2.25
+    }
+  ],
+  "bed": {
+    "x": 704,
+    "y": 103,
+    "z": 3
+  },
+  "cold": 3.5,
+  "embers": [
+    {
+      "at": {
+        "x": 707,
+        "y": 102,
+        "z": 3
+      },
+      "left": 30.5
+    },
+    {
+      "at": {
+        "x": 707,
+        "y": 101,
+        "z": 5
+      },
+      "left": 200,
+      "into": 52
+    }
+  ],
+  "eggs": [
+    {
+      "kind": "bugler",
+      "pos": {
+        "X": 690.5,
+        "Y": 89,
+        "Z": 9.5
+      },
+      "herd": 4,
+      "wild": true,
+      "ring": true
+    },
+    {
+      "kind": "bugler",
+      "pos": {
+        "X": 705.5,
+        "Y": 102,
+        "Z": 6.5
+      },
+      "warm": 300.25
+    }
+  ],
+  "look": 5,
+  "torch": 41.25,
+  "paintings": [
+    {
+      "x": 705,
+      "y": 101,
+      "z": 3,
+      "face": 4,
+      "picture": 1,
+      "paint": 319
+    }
+  ],
+  "met": [
+    "comet",
+    "daggercat"
+  ],
+  "camps": [
+    {
+      "fire": {
+        "x": -120,
+        "y": 70,
+        "z": 44
+      },
+      "trust": 6
+    }
+  ],
+  "home": {
+    "x": 706,
+    "y": 104,
+    "z": 3
+  },
+  "tribe": [
+    {
+      "camp": {
+        "x": -120,
+        "y": 70,
+        "z": 44
+      },
+      "look": 11,
+      "pos": {
+        "X": 708.5,
+        "Y": 102,
+        "Z": 5.5
+      },
+      "yaw": 0.75,
+      "follows": true,
+      "away": 3.25,
+      "job": "gatherer",
+      "carry": [
+        {
+          "item": 285,
+          "count": 23
+        }
+      ]
+    }
+  ]
+}

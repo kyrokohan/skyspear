@@ -354,6 +354,7 @@ The world is saved when you choose **Save and leave**, which goes back to the li
 - A world whose `world.json` cannot be read is listed as such and does not open, so it is never written over. It can still be deleted.
 - `-world folder` plays the one world in that folder, with no list, as the game did before: the title offers **Continue**, **New world** asks before it takes the place of the saved world, and a `world.json` there that cannot be read stops the game with an error.
 - A chunk file that cannot be read does not stop the game. The chunk is made again from the seed, a line on screen says so, and the file is never written over, so what you build in that chunk is not kept.
+- **A world made with v1.0.0 or later** opens in every later release.
 - **A world saved before the land turned old** (by `v0.2.0` or earlier) is listed as from an older version and does not open: some of its blocks are now other things. It is left untouched, and the game that made it still installs from its tag.
 - **Worlds made under the old name** are still in `gocraft/worlds` in your config folder, untouched. `skyspear -worlds` with that folder lists them, as from an older version.
 - **The one world of the first version** (`gocraft/world.sav`) cannot be played by this one. It is left where it is, untouched.
@@ -519,7 +520,6 @@ Each line is an open issue, to be built later.
 - The I screen in a small terminal: it needs 41 rows in creative, and 21 rows and 89 columns in survival; a hearth needs 25 rows, and a clay pot 29.
 - A clay pot or a hearth that opens in creative, where every block is at hand.
 - Renaming a world, or making a copy of one.
-- Worlds that carry over to a later release: a world saved by an older version of the save does not open.
 - Sounds that echo in a cave or are muffled behind a wall.
 - A painting bigger than one face.
 - A way to wash or scrape a painting off, other than breaking its block.
