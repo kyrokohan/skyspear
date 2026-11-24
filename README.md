@@ -540,4 +540,4 @@ Each line is an open issue, to be built later.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). [NOTICES](NOTICES) holds the licenses of Go and of the modules the game is built from, which ship inside it. A test fails when the game is built from a module it does not name.
+All rights reserved by KOHANTIC LLC: see [LICENSE](LICENSE). v1.0.0 and every version before it were released under the MIT License, and stay under it. [NOTICES](NOTICES) holds the licenses of Go and of the modules the game is built from, which ship inside it. A test fails when the game is built from a module it does not name.
