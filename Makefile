@@ -35,9 +35,10 @@ racecheck:
 
 # The tests under the race detector, each in a process of its own and as many at once as there
 # are CPUs, which go test alone runs one after another: what CI runs on main, a half on each of
-# two machines by RUN and SKIP. scripts/racetest.sh says how.
+# two machines by SHARD=1/2 and SHARD=2/2. scripts/racetest.sh says how.
+SHARD ?=
 racequeue:
-	RUN='$(RUN)' SKIP='$(SKIP)' sh scripts/racetest.sh
+	RUN='$(RUN)' SKIP='$(SKIP)' SHARD='$(SHARD)' sh scripts/racetest.sh
 
 # Fails on any warning or error from mandoc. Where mandoc is missing it says so and passes:
 # it is not part of check, which the release workflow runs before it installs mandoc. CI
