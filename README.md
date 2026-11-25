@@ -14,17 +14,11 @@ A block-building game of a prehistoric lost world, in the terminal, built on [gl
 
 Play in survival, where you dig what you need, eat and stay alive, or in creative, with every block and nothing to fear. You see through your own eyes or from behind your shoulder. The art and the sounds are original, and made by code in this repo. [The design](docs/design.md) is how the game was planned. Until now it was called gocraft, and the game as it was then is tagged `v0.1.0`.
 
-## Install and run
+## Build
 
-**From a release.** Take the archive for your system from [the latest release](https://github.com/usrgames/skyspear/releases/latest): `skyspear_darwin_arm64.tar.gz` for a Mac with Apple silicon, `_darwin_amd64` for an older Mac, `_linux_amd64` or `_linux_arm64` for Linux. Take `manifest.json` and `manifest.json.sig` with it, and check them as [KEYS.md](https://github.com/usrgames/usr.games/blob/main/KEYS.md#check-a-release-by-hand) says. Then unpack it and run `./skyspear`. The archive also holds the manual page and the licenses of what the game is built from.
+With Go 1.27.2 or newer, in this folder: `go run .` to play, or `go install .`. The pictures and the sounds are built into the program, so it runs from any folder. Players get the game from its public release repository, `usrgames/skyspear.6`, not from here (#152).
 
-**With tty1,** the studio's launcher: `tty1 install skyspear`. That, and `go install usr.games/skyspear@latest`, work once usr.games answers, as both ask that site.
-
-**From a clone of this repo:** `go run .`, or `go install .`. Requires Go 1.27.2 or newer. The pictures and the sounds are built into the program, so it runs from any folder.
-
-Versions up to v0.49.1 install from where the game lived before: `go install github.com/kyrokohan/skyspear@v0.49.1`. The game as it was under its old name still installs, as `gocraft`: `go install github.com/kyrokohan/gocraft@v0.1.0`.
-
-The manual page is [`man/skyspear.6`](man/skyspear.6): `man ./man/skyspear.6` reads it from a clone.
+The manual page is [`man/skyspear.6`](man/skyspear.6): `man ./man/skyspear.6` reads it.
 
 - **Use a terminal that reports key releases:** Ghostty, kitty, WezTerm, foot, iTerm2 or Alacritty. There you can walk and turn at once. In other terminals (Apple's Terminal, for one) only one key stays held at a time, which is playable but clumsy, and the game says so on screen. This is how glonk reads keys; see its README.
 - **A bigger window is a sharper picture.** Every cell is two pixels, one above the other, so 200 by 60 cells is a picture of 200 by 120 pixels.
@@ -469,6 +463,8 @@ make media    # the recording for the game's page on the site, into dist/media
 ```
 
 The race detector needs cgo. CI runs every test with it on Linux for each push to `main`, and on a pull request only on the code that runs goroutines. [CONTRIBUTING](CONTRIBUTING.md) says how issues and pull requests are made.
+
+Releases are built by the workflow every usr.games repository shares and published from the public release repository `usrgames/skyspear.6`, which holds what a player gets and none of the source. Nothing is released from here until it exists (#152).
 
 | Package | Purpose |
 |---|---|
