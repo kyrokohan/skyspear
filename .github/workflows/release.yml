@@ -1,19 +1,16 @@
 name: release
 
-# Pushing a tag vX.Y.Z makes a signed release, through the workflow every usr.games
-# repository shares: the archives for macOS and Linux, the build for a web page, the
-# manual page as HTML, and the signed manifest. RELEASES.md in usrgames/.github says how.
+# A tag v* releases skyspear. Its source is private, so it is built here and handed over,
+# unsigned, to usrgames/skyspear.6, its public release repository, which waits for a person to
+# approve, signs, tries the result on three kinds of machine, and publishes it. Signing a
+# release again is done there too. RELEASES.md in usrgames/.github says how.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       rehearsal:
-        description: "Try the whole release with keys made for the run. Nothing is published."
-        type: boolean
-        default: false
-      again:
-        description: "Run on a tag: sign that release again, under the current certificate."
+        description: "Try the whole release with keys made for the run. Nothing is handed over."
         type: boolean
         default: false
 
@@ -21,15 +18,30 @@ permissions:
   contents: read
 
 jobs:
-  release:
-    uses: usrgames/.github/.github/workflows/release.yml@4c0b30bab1c73ab727d2e273a0b2c506479df02a
-    permissions:
-      contents: write
+  build:
+    uses: usrgames/.github/.github/workflows/build.yml@8383ba303422fc225d9b0481f80e104ab32b718e
     with:
       name: skyspear
       page: true
       man: man/skyspear.6
+      # The recording for the game's page on the site, made by make media.
+      media: media
+      to: usrgames/skyspear.6
       rehearsal: ${{ inputs.rehearsal || false }}
-      again: ${{ inputs.again || false }}
     secrets:
-      RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
+      HANDOVER_TOKEN: ${{ secrets.HANDOVER_TOKEN }}
+
+  # Only a rehearsal signs and tries here, with keys made for the run. It costs this repository's
+  # minutes, and a macOS minute counts as ten.
+  rehearse:
+    if: ${{ inputs.rehearsal }}
+    needs: build
+    uses: usrgames/.github/.github/workflows/publish.yml@8383ba303422fc225d9b0481f80e104ab32b718e
+    # The half's last job publishes, so GitHub wants this granted even for a rehearsal, which
+    # stops before it.
+    permissions:
+      contents: write
+    with:
+      name: skyspear
+      man: man/skyspear.6
+      rehearsal: true
