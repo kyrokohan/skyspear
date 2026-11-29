@@ -6,8 +6,8 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // paintedAhead is wallAhead with a picture painted on the face toward the player, and a

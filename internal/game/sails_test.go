@@ -7,8 +7,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // atHour is hunting, at an hour of the third day: 0.25 is sunrise and 0.5 noon.

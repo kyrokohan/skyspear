@@ -8,8 +8,8 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // mounted is a game on the wide plain whose player rides a tame grown bugler that stands

@@ -7,7 +7,7 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/widget"
 
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // A painting is a record you read. E on one shows its card: the picture large, what it

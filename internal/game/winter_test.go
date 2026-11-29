@@ -8,8 +8,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // winterAt is a game in survival where the world of seed 7 begins, with no beasts and

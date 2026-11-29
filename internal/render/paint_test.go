@@ -3,8 +3,8 @@ package render
 import (
 	"testing"
 
-	"usr.games/skyspear/internal/assets"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // paintedAt returns a painting of a picture in red ochre on the side of the block at x, y,

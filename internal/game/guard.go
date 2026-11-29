@@ -7,7 +7,7 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"usr.games/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/render"
 )
 
 // How a guard lives: a plant-eater that does not run. It watches over its young, if its

@@ -3,7 +3,7 @@ package game
 import (
 	"testing"
 
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 func TestABrokenBlockThrowsBitsThatFallAndAreGone(t *testing.T) {

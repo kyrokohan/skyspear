@@ -9,7 +9,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/assets"
 )
 
 func TestLStepsThroughTheLooksAndWrapsRound(t *testing.T) {

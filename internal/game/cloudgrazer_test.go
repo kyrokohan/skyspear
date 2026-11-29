@@ -9,9 +9,9 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // strider is a cloudgrazer on the plain at x, z that walks on, straight along +z.

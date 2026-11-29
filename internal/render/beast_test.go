@@ -7,8 +7,8 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/assets"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 func newBeasts(t testing.TB) *Beasts {

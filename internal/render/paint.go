@@ -9,8 +9,8 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/mesh"
 
-	"usr.games/skyspear/internal/assets"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // Paintings on the faces of rock. A picture is a mask: how much paint each pixel of a

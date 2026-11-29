@@ -5,8 +5,8 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/assets"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 func TestWhatIsHeldIsDrawnLowOnTheRightOverAWallJustAhead(t *testing.T) {

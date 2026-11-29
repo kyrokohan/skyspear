@@ -10,7 +10,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/game"
+	"github.com/kyrokohan/skyspear/internal/game"
 )
 
 // folders fills in where the worlds and the settings are kept: in the config folder,

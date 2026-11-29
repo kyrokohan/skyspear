@@ -15,10 +15,10 @@ import (
 	"glonk.dev/mesh"
 	"glonk.dev/widget"
 
-	"usr.games/skyspear/internal/assets"
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/assets"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 const (

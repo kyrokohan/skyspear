@@ -3,8 +3,8 @@ package assets
 import (
 	"testing"
 
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/tile"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/tile"
 )
 
 func holes(pixels []uint32) int {
