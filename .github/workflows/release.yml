@@ -1,47 +1,53 @@
 name: release
 
-# A tag v* releases skyspear. Its source is private, so it is built here and handed over,
-# unsigned, to usrgames/skyspear.6, its public release repository, which waits for a person to
-# approve, signs, tries the result on three kinds of machine, and publishes it. Signing a
-# release again is done there too. RELEASES.md in usrgames/.github says how.
+# A tag vX.Y.Z builds the game for macOS and Linux, arm64 and amd64, and publishes the archives as
+# this repository's release, with their SHA-256 sums. Each archive holds the program, LICENSE,
+# NOTICES and the manual page, and the same files give the same archive, byte for byte.
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:
-    inputs:
-      rehearsal:
-        description: "Try the whole release with keys made for the run. Nothing is handed over."
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 jobs:
-  build:
-    uses: usrgames/.github/.github/workflows/build.yml@8383ba303422fc225d9b0481f80e104ab32b718e
-    with:
-      name: skyspear
-      page: true
-      man: man/skyspear.6
-      # The recording for the game's page on the site, made by make media.
-      media: media
-      to: usrgames/skyspear.6
-      rehearsal: ${{ inputs.rehearsal || false }}
-    secrets:
-      HANDOVER_TOKEN: ${{ secrets.HANDOVER_TOKEN }}
-
-  # Only a rehearsal signs and tries here, with keys made for the run. It costs this repository's
-  # minutes, and a macOS minute counts as ten.
-  rehearse:
-    if: ${{ inputs.rehearsal }}
-    needs: build
-    uses: usrgames/.github/.github/workflows/publish.yml@8383ba303422fc225d9b0481f80e104ab32b718e
-    # The half's last job publishes, so GitHub wants this granted even for a rehearsal, which
-    # stops before it.
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
-    with:
-      name: skyspear
-      man: man/skyspear.6
-      rehearsal: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: build
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -eu
+          pack() {
+            tar --sort=name --mtime='1980-01-01 00:00:00Z' --owner=0 --group=0 --numeric-owner -C "$1" -cf - . | gzip -n -9 > "$2"
+          }
+          mkdir dist
+          for target in darwin/arm64 darwin/amd64 linux/arm64 linux/amd64; do
+            os=${target%/*}; arch=${target#*/}; stage="$(mktemp -d)"
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o "$stage/skyspear" .
+            cp LICENSE NOTICES man/skyspear.6 "$stage/"
+            # mktemp makes a folder only its owner may enter, and tar would write that down.
+            chmod 755 "$stage"
+            pack "$stage" "dist/skyspear_${os}_${arch}.tar.gz"
+          done
+          (cd dist && sha256sum -- *.tar.gz > SHA256SUMS)
+      - name: the Linux build starts and says its version
+        run: |
+          tar -xzf dist/skyspear_linux_amd64.tar.gz -C "$RUNNER_TEMP"
+          got="$("$RUNNER_TEMP/skyspear" -version)"
+          [ "$got" = "$GITHUB_REF_NAME" ] || { echo "the build says it is $got, not $GITHUB_REF_NAME" >&2; exit 1; }
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Skyspear $GITHUB_REF_NAME" --generate-notes
