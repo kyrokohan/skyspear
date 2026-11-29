@@ -9,8 +9,8 @@ import (
 	"glonk.dev/geometry"
 	"glonk.dev/widget"
 
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // A pot and a hearth are stores: blocks with slots of their own, which E opens in the bag

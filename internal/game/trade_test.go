@@ -7,8 +7,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // facingPerson is a survival game on the test floor with a camp's fire 8 blocks ahead,

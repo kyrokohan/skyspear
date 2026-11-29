@@ -1,4 +1,4 @@
-module usr.games/skyspear
+module github.com/kyrokohan/skyspear
 
 go 1.27.2
 

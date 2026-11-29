@@ -3,8 +3,8 @@ package game
 import (
 	"math"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // The Long Winter, and warmth. For winterDays after the Skyspear strikes every land is

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"usr.games/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/sound"
 )
 
 // strength returns how strong a frequency is in a sound: the power of the one bin of a

@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // ledge is a game on the wide plain whose player stands at the edge of a ledge so many

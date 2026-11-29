@@ -18,7 +18,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"usr.games/skyspear/internal/tile"
+	"github.com/kyrokohan/skyspear/internal/tile"
 )
 
 const size = tile.Size

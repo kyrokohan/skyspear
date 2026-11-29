@@ -3,7 +3,7 @@ package main
 import (
 	"glonk.dev/web"
 
-	"usr.games/skyspear/internal/game"
+	"github.com/kyrokohan/skyspear/internal/game"
 )
 
 // folders leaves the game with none: a web page has no folders, so its worlds and

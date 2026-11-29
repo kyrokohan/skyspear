@@ -6,8 +6,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // pool puts a pool of lava three blocks across in the plain of a game, with its middle

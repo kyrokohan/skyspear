@@ -12,8 +12,8 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/game"
-	"usr.games/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/game"
+	"github.com/kyrokohan/skyspear/internal/sound"
 )
 
 // version is the release this program is: the release workflow sets it to the tag. Built

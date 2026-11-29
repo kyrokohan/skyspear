@@ -6,7 +6,7 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // lookingDown is a game on the test floor whose player looks at the floor a little

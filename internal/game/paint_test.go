@@ -7,7 +7,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // wallAhead is inSurvival with a block at eye height ahead of the player, aimed at on its

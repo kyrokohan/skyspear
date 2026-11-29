@@ -8,8 +8,8 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // firstMidnight is the days of play to the middle of the first night, which is quiet.

@@ -8,9 +8,9 @@ import (
 	"glonk.dev/engine"
 	"glonk.dev/widget"
 
-	"usr.games/skyspear/internal/render"
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/render"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // Painting on rock. E with a paint in hand on a face of rock opens the picker: the

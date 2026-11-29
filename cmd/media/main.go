@@ -23,7 +23,7 @@ import (
 
 	"glonk.dev/engine"
 
-	"usr.games/skyspear/internal/game"
+	"github.com/kyrokohan/skyspear/internal/game"
 )
 
 // scene is the saved world the recording is played in: seed 1, eleven blocks from the fire

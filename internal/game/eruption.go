@@ -5,8 +5,8 @@ import (
 
 	"glonk.dev/geometry"
 
-	"usr.games/skyspear/internal/sound"
-	"usr.games/skyspear/internal/world"
+	"github.com/kyrokohan/skyspear/internal/sound"
+	"github.com/kyrokohan/skyspear/internal/world"
 )
 
 // A fire mountain erupts, on days the seed gives it. For a minute the ground trembles,
