@@ -56,17 +56,14 @@ jobs:
   # between two machines through make racequeue, which keeps every CPU busy.
   #
   # No macOS job (Kyro, 2026-11-23): its minutes cost ten times Linux's, about $95 a month at
-  # the pace of the week before, more than the rest of CI. The release workflow still tries
-  # each release on a Mac, as a player's machine would, before it publishes it.
+  # the pace of the week before, more than the rest of CI.
   #
-  # The job marked extras also checks the manual page and builds for a web page, so that a
-  # private repository is not billed a whole minute for each of those apart. With CI_RUNNER
-  # set, it runs on the company's runner (KOHANTIC/Runner/RUNNER.md), where nothing may use sudo.
+  # The job marked extras also checks the manual page and builds for a web page.
   test:
     name: test (${{ matrix.part }})
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
